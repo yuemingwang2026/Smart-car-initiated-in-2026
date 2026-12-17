@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>智能小车接线速查卡 · 2026-12-10 封板版</title>
+<title>智能小车接线速查卡 · 2026-12-17 封板版</title>
 <style>
 * { box-sizing: border-box; }
 body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; max-width: 1080px; margin: 0 auto; padding: 20px; color: #1a1a1a; background: #fff; line-height: 1.5; font-size: 14px; }
@@ -34,7 +34,7 @@ li { margin: 3px 0; }
 <body>
 
 <h1>智能小车接线速查卡</h1>
-<div class="sub">2026-12-10 封板版 · 拆焊重新布线专用 · 与固件引脚宏、README 冻结表逐项核对一致</div>
+<div class="sub">2026-12-17 封板定版 · 拆焊重新布线专用 · 已按最新 main.cpp 核对（含防坠、蜂鸣报警、自动模式；红外已拆）</div>
 
 <div class="danger"><b>三条铁律（布线前先记住）</b><br>
 ① 全程断电操作，接完再上电　② 插 USB 调试必拔 ZX-052 的 OUT 插头（2Pin 一起拔）　③ 动力（VM / 动力地）用粗线，信号用杜邦，绝不混用</div>
@@ -116,20 +116,17 @@ li { margin: 3px 0; }
 </section>
 
 <section>
-<h2>四、传感器（今日定案：全部 3.3V，电源/地并成 2 根总线）</h2>
-<div class="ok">4 TCRT + 4 红外全部 3.3V 供电 → 并成一根 VCC 总线 + 一根 GND 总线（0.5mm²），沿途抽头到各模块。<b>信号线一律独立，不并。</b></div>
+<h2>四、传感器（全 3.3V，电源/地并成 2 根总线；红外已拆 2026-12-17）</h2>
+<div class="ok">4 TCRT 全部 3.3V 供电 → 并成一根 VCC 总线 + 一根 GND 总线（0.5mm²），沿途抽头到各模块。<b>信号线一律独立，不并。</b>红外模块已拆除（2026-12-17），GPIO1/10/3 留空勿接。</div>
 <table>
 <tr><th>模块</th><th>电源/地</th><th>信号 → GPIO</th><th>要点</th></tr>
 <tr><td>TCRT 前左</td><td>3.3V / GND 总线</td><td><code>GPIO39</code></td><td>D0 接入，A0 悬空</td></tr>
 <tr><td>TCRT 前右</td><td>3.3V / GND 总线</td><td><code>GPIO40</code></td><td>离地 6~10mm，四路高度差 ≤0.5mm</td></tr>
 <tr><td>TCRT 后左</td><td>3.3V / GND 总线</td><td><code>GPIO41</code></td><td>遮光筒 φ5×5 防反光直射</td></tr>
 <tr><td>TCRT 后右</td><td>3.3V / GND 总线</td><td><code>GPIO42</code></td><td></td></tr>
-<tr><td>红外 前左</td><td>3.3V / GND 总线</td><td><code>GPIO1</code></td><td>外偏 10~15°</td></tr>
-<tr><td>红外 前右</td><td>3.3V / GND 总线</td><td><code>GPIO10</code></td><td>外偏 10~15°</td></tr>
-<tr><td>红外 后两</td><td>3.3V / GND 总线</td><td><code>GPIO3</code>（两路 OUT 并联）</td><td>镜像外偏 10~15°，同对两只电位器分别标定</td></tr>
 </table>
-<div class="danger"><b>后红外 3.3V 免分压：</b>输出高≈3.3V，可直接进 GPIO。README 第 246 行"VCC 接 5V + 10k/15k 分压"是旧表述，<b>已废弃</b>——全车统一 3.3V。若落地实测 3.3V 距离实在不够，再单独升 5V + 分压。<br>
-<b>红外支架孔位必须可调：</b>单孔/长圆孔，靠一颗半松螺丝转板调角，禁两孔死固定。</div>
+<div class="danger"><b>红外避障已全部拆除（2026-12-17）：</b>前红外 3.3V 下实测仅约 6cm、外偏侧向盲区大，用户决定拆除并从代码清理（GPIO1/10/3 留空勿接，勿再焊回）。<br>
+<b>TCRT 现为防坠信号源：</b>判据只看 D0——<code>悬空/无反射=1=危险</code>、<code>地面=0=安全</code>（两态 4 路全翻才验收通过）；<b>螺钉勿拧到极端</b>（会锁死比较器输出恒 0），调回中位即恢复。板上两颗灯只是电源/输出指示，<b>不作为判据</b>。</div>
 </section>
 
 <section>
@@ -144,7 +141,7 @@ li { margin: 3px 0; }
 <div class="warn">
 <b>超声波免电阻依据：</b>普中 RCWL-9610A 实测 3.3V 供电时 ECHO 输出 3.3V，可直连 GPIO（2026-11-10 实证）。<b>禁接 5V</b>：5V 供电时 ECHO≈5V，会伤 GPIO；已买的 1k 电阻留备用。ECHO=21 与 BIN2=18 已分开，无撞脚、无需切脚。<br>
 <b>LED：</b>两块 4 位板合计 8 颗，固件已全驱（NUM_LEDS=8，2026-12-10 烧录）。板 2 不补电容；数据线用普通杜邦、无电阻（弃用坏的那根 1k 黄线）；亮度已限 25%，电池供电正常，USB 调试仍别长时间满白。<br>
-<b>蜂鸣器：</b>GPIO47，板载 J5 的 BP 针跳线。
+<b>蜂鸣器：</b>GPIO47，板载 <b>J5 的 BP 两针跳线帽必须插上</b>（不插则完全不响）。有源蜂鸣器：固件只做开关+节奏（遇障短鸣 120ms / 失联 300 停 200 / 防坠 150 停 150），不做变调；<code>17</code> 扫频四声同调属正常。
 </div>
 </section>
 
@@ -164,11 +161,11 @@ li { margin: 3px 0; }
 <tr><th>功能</th><th>GPIO</th><th>功能</th><th>GPIO</th></tr>
 <tr><td>左 AIN1/AIN2/PWMA</td><td>11 / 12 / 13</td><td>右 BIN1/BIN2/PWMB</td><td>16 / 18 / 45</td></tr>
 <tr><td>超声 Trig / Echo</td><td>17 / 21</td><td>I2C SDA / SCL</td><td>14 / 15</td></tr>
-<tr><td>TCRT 前左/前右/后左/后右</td><td>39 / 40 / 41 / 42</td><td>红外 左/右/后并联</td><td>1 / 10 / 3</td></tr>
+<tr><td>TCRT 前左/前右/后左/后右</td><td>39 / 40 / 41 / 42</td><td>红外（已拆·留空）</td><td>1 / 10 / 3</td></tr>
 <tr><td>WS2812 数据</td><td>48</td><td>蜂鸣器</td><td>47</td></tr>
 <tr><td>遥控 VRx / VRy / SW</td><td>34 / 35 / 32</td><td>备用</td><td>2 / 38</td></tr>
 </table>
-<div class="sub">遥控端为经典 ESP32-WROOM-32E：34/35 是 ADC1（WiFi 开启仍可用）；禁用 ADC2（GPIO11~20）。</div>
+<div class="sub">遥控端为经典 ESP32-WROOM-32E：34/35 是 ADC1（WiFi 开启仍可用）；禁用 ADC2（GPIO11~20）。<b>SW（GPIO32）= 模式切换</b>（下降沿+400ms 消抖，40 手动 ↔ 42 自动），<b>不是急停</b>。</div>
 </section>
 
 <section>
@@ -178,10 +175,13 @@ li { margin: 3px 0; }
 <li>新加粗线：左板 GND① ↔ IN−、右板 GND① ↔ IN− 都响，且轻拽不松</li>
 <li>VM 对 GND：闭合开关 ≈7.2V；两板 VCC/STBY = 3.3V（不是 5V）</li>
 <li>上电瞬间：无烟味、无自转、串口不刷屏重启；发 <code>00</code> 菜单正常</li>
+<li>发 <code>21</code>：四路 TCRT 放地面应全 <code>0</code>、抬车悬空应全 <code>1</code>（任一悬空 → 停车 + 红灯闪 + 蜂鸣"嘀嘀"）</li>
+<li>蜂鸣/模式快测：能听到蜂鸣（不响先查 J5 的 BP 跳线帽）；<code>40</code>/<code>42</code> 后按 SW 可切模式（OLED MODE 行 手动 ↔ AUTO-AVOID）</li>
+<li>功能快测：40 手动推杆、超声 30cm 挡停、抬车防坠、42 自动巡航；测完恢复地面</li>
 </ul>
 </section>
 
-<div class="foot">本卡依据 firmware/src/main.cpp 引脚宏 + README 引脚冻结表 V2 + 2026-12-04~10 调试定案整理；2026-12-10 去 MPU 封板。改动时同步更新固件与文档，保证草图、引脚表、程序三者一致。Ctrl+P 可打印。</div>
+<div class="foot">本卡依据 firmware/src/main.cpp 引脚宏 + README 引脚冻结表 V2 + 2026-12-04~10 调试定案整理；2026-12-10 去 MPU 封板；2026-12-17 定版：红外拆除、TCRT 防坠闭环、蜂鸣报警、自动模式、SW 模式切换全部对齐。改动时同步更新固件与文档，保证草图、引脚表、程序三者一致。Ctrl+P 可打印。</div>
 
 </body>
 </html>
