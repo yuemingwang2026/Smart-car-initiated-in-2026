@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#fff}</style>
+</head><body>
+<svg width="1200" height="780" viewBox="0 0 1200 780" xmlns="http://www.w3.org/2000/svg">
+<style>text{font-family:"Microsoft YaHei","SimHei",sans-serif}</style>
+<rect width="1200" height="780" fill="#FFFFFF"/>
+<text x="370" y="44" text-anchor="middle" font-size="30" font-weight="bold" fill="#2C2C2A">图 2　整车俯视布局（三层叠加投影）</text>
+<text x="370" y="80" text-anchor="middle" font-size="22" font-weight="bold" fill="#0F6E56">▲ 车头</text>
+
+<!-- 车体 -->
+<rect x="130" y="100" width="480" height="640" rx="150" fill="#FFFFFF" stroke="#3A3A38" stroke-width="2.5"/>
+<!-- 车轮 -->
+<rect x="84" y="210" width="44" height="130" rx="14" fill="#3A3A38"/>
+<rect x="612" y="210" width="44" height="130" rx="14" fill="#3A3A38"/>
+<rect x="84" y="470" width="44" height="130" rx="14" fill="#3A3A38"/>
+<rect x="612" y="470" width="44" height="130" rx="14" fill="#3A3A38"/>
+<line x1="106" y1="210" x2="106" y2="600" stroke="#B9B7AE" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="634" y1="210" x2="634" y2="600" stroke="#B9B7AE" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="106" y="640" text-anchor="middle" font-size="0" fill="#8A8880">.</text>
+<text x="634" y="640" text-anchor="middle" font-size="0" fill="#8A8880">.</text>
+
+<!-- 顶层洞洞板（半透明） -->
+<rect x="195" y="250" width="350" height="290" rx="5" fill="#F7E8C8" fill-opacity="0.55" stroke="#C08A2E" stroke-width="2"/>
+<rect x="262" y="250" width="216" height="54" fill="#FFFFFF" fill-opacity="0.85" stroke="#C08A2E" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="370" y="284" text-anchor="middle" font-size="20" fill="#B5473E">天线缺口 ≥30mm</text>
+<text x="370" y="330" text-anchor="middle" font-size="20" font-weight="bold" fill="#8A5B10">顶层洞洞板（后 2/3）</text>
+<!-- OLED 虚线框 -->
+<rect x="205" y="345" width="92" height="56" rx="4" fill="#FFFFFF" stroke="#8A8880" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="251" y="379" text-anchor="middle" font-size="18" fill="#5F5E5A">OLED</text>
+
+<!-- ESP32 投影（中层） -->
+<rect x="312" y="352" width="228" height="100" rx="4" fill="#2E3338" fill-opacity="0.82"/>
+<text x="426" y="394" text-anchor="middle" font-size="19" fill="#FFFFFF">ESP32-S3 主板</text>
+<text x="426" y="424" text-anchor="middle" font-size="16" fill="#F5C26B">TF 卡端朝车头</text>
+<!-- MPU -->
+<rect x="330" y="470" width="86" height="46" rx="4" fill="#E1F5EE" fill-opacity="0.9" stroke="#0F6E56" stroke-width="1.5"/>
+<text x="373" y="499" text-anchor="middle" font-size="18" fill="#085041">MPU6050</text>
+
+<!-- 超声波 -->
+<rect x="308" y="112" width="124" height="42" rx="5" fill="#DCEBFA" stroke="#3F7FBF" stroke-width="2"/>
+<text x="370" y="140" text-anchor="middle" font-size="19" fill="#2C5F91">超声波（正中）</text>
+
+<!-- 前红外 3.3V -->
+<rect x="135" y="167" width="96" height="46" rx="4" fill="#DCEBFA" stroke="#185FA5" stroke-width="1.5" transform="rotate(14 183 190)"/>
+<text x="183" y="197" text-anchor="middle" font-size="18" fill="#0C447C">红外L 3.3V</text>
+<rect x="509" y="167" width="96" height="46" rx="4" fill="#DCEBFA" stroke="#185FA5" stroke-width="1.5" transform="rotate(-14 557 190)"/>
+<text x="557" y="197" text-anchor="middle" font-size="18" fill="#0C447C">红外R 3.3V</text>
+
+<!-- 后红外 5V -->
+<rect x="135" y="627" width="96" height="46" rx="4" fill="#E8E8E6" stroke="#3A3A38" stroke-width="1.5" transform="rotate(-14 183 650)"/>
+<text x="183" y="657" text-anchor="middle" font-size="18" fill="#2C2C2A">红外B1 5V</text>
+<rect x="509" y="627" width="96" height="46" rx="4" fill="#E8E8E6" stroke="#3A3A38" stroke-width="1.5" transform="rotate(14 557 650)"/>
+<text x="557" y="657" text-anchor="middle" font-size="18" fill="#2C2C2A">红外B2 5V</text>
+
+<!-- TCRT 四角 -->
+<circle cx="127" cy="215" r="18" fill="#FDEFE0" stroke="#BA7517" stroke-width="2"/>
+<circle cx="613" cy="215" r="18" fill="#FDEFE0" stroke="#BA7517" stroke-width="2"/>
+<circle cx="127" cy="595" r="18" fill="#FDEFE0" stroke="#BA7517" stroke-width="2"/>
+<circle cx="613" cy="595" r="18" fill="#FDEFE0" stroke="#BA7517" stroke-width="2"/>
+<text x="127" y="222" text-anchor="middle" font-size="17" fill="#8A5B10">T1</text>
+<text x="613" y="222" text-anchor="middle" font-size="17" fill="#8A5B10">T2</text>
+<text x="127" y="602" text-anchor="middle" font-size="17" fill="#8A5B10">T3</text>
+<text x="613" y="602" text-anchor="middle" font-size="17" fill="#8A5B10">T4</text>
+
+<!-- 电源区 -->
+<rect x="225" y="595" width="290" height="88" rx="6" fill="#EDE7F6" stroke="#5B4B9E" stroke-width="2"/>
+<text x="370" y="628" text-anchor="middle" font-size="20" font-weight="bold" fill="#41348A">底层尾部电源区</text>
+<text x="370" y="658" text-anchor="middle" font-size="17" fill="#41348A">电池盒 · 开关 · SS34 · ZX-052</text>
+
+<!-- WS2812 -->
+<rect x="288" y="700" width="72" height="30" rx="4" fill="#FBEAF0" stroke="#B5473E" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="380" y="700" width="72" height="30" rx="4" fill="#FBEAF0" stroke="#B5473E" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="470" y="722" font-size="18" fill="#8F2E22">WS2812 ×2（灯面朝后）</text>
+
+<!-- ============ 右侧图例 ============ -->
+<rect x="700" y="100" width="460" height="640" rx="10" fill="#FAFAF8" stroke="#D3D1C7" stroke-width="1.5"/>
+<text x="930" y="140" text-anchor="middle" font-size="25" font-weight="bold" fill="#2C2C2A">图例</text>
+
+<rect x="718" y="164" width="48" height="26" fill="#F7E8C8" fill-opacity="0.55" stroke="#C08A2E" stroke-width="1.5"/>
+<text x="780" y="184" font-size="20" fill="#2C2C2A">顶层洞洞板（后 2/3）</text>
+<rect x="718" y="208" width="48" height="26" fill="#2E3338" fill-opacity="0.82"/>
+<text x="780" y="228" font-size="20" fill="#2C2C2A">ESP32 主板（中层）</text>
+<rect x="718" y="252" width="48" height="26" fill="#DCEBFA" stroke="#3F7FBF" stroke-width="1.5"/>
+<text x="780" y="272" font-size="20" fill="#2C2C2A">超声波（车头正中）</text>
+<rect x="718" y="296" width="48" height="26" fill="#DCEBFA" stroke="#185FA5" stroke-width="1.5" transform="rotate(10 742 309)"/>
+<text x="780" y="316" font-size="20" fill="#2C2C2A">红外 3.3V ×2（前置）</text>
+<rect x="718" y="340" width="48" height="26" fill="#E8E8E6" stroke="#3A3A38" stroke-width="1.5" transform="rotate(10 742 353)"/>
+<text x="780" y="360" font-size="20" fill="#2C2C2A">红外 5V ×2（后置·分压）</text>
+<circle cx="742" cy="402" r="14" fill="#FDEFE0" stroke="#BA7517" stroke-width="1.5"/>
+<text x="780" y="410" font-size="20" fill="#2C2C2A">TCRT ×4（四轮迹线）</text>
+<rect x="718" y="428" width="48" height="26" fill="#EDE7F6" stroke="#5B4B9E" stroke-width="1.5"/>
+<text x="780" y="448" font-size="20" fill="#2C2C2A">电源区（底层尾部）</text>
+<rect x="718" y="472" width="48" height="26" fill="#FBEAF0" stroke="#B5473E" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="780" y="492" font-size="20" fill="#2C2C2A">WS2812（待装）</text>
+
+<line x1="718" y1="524" x2="1142" y2="524" stroke="#D3D1C7" stroke-width="1"/>
+<text x="718" y="560" font-size="21" font-weight="bold" fill="#2C2C2A">装配朝向要点</text>
+<text x="718" y="598" font-size="19" fill="#5F5E5A">· 主板 TF 卡端朝车头（天线端）</text>
+<text x="718" y="632" font-size="19" fill="#5F5E5A">· OLED 装顶层前左角，屏朝车尾</text>
+<text x="718" y="666" font-size="19" fill="#5F5E5A">· MPU6050 车体中心，距驱动 ≥30mm</text>
+<text x="718" y="700" font-size="19" fill="#5F5E5A">· 车头支架一律用塑料，车尾可用铝</text>
+</svg>
+</body></html>

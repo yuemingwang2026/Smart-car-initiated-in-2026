@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#fff}</style>
+</head><body>
+<svg width="1200" height="656" viewBox="0 0 1200 656" xmlns="http://www.w3.org/2000/svg">
+<style>text{font-family:"Microsoft YaHei","SimHei",sans-serif}</style>
+<rect width="1200" height="656" fill="#FFFFFF"/>
+<text x="600" y="44" text-anchor="middle" font-size="30" font-weight="bold" fill="#2C2C2A">图 1　整车四层堆叠侧视（车头朝左）· 定案 2026-11-23</text>
+
+<defs>
+  <marker id="ar1" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0F6E56"/></marker>
+</defs>
+<line x1="430" y1="84" x2="120" y2="84" stroke="#0F6E56" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ar1)"/>
+<text x="126" y="70" font-size="21" fill="#0F6E56">车头方向</text>
+<text x="126" y="112" font-size="20" fill="#0F6E56">天线在主板左端 → 前方 30mm 禁金属禁覆铜</text>
+
+<!-- 地面 -->
+<line x1="70" y1="560" x2="1130" y2="560" stroke="#B9B7AE" stroke-width="2"/>
+<text x="78" y="592" font-size="21" fill="#8A8880">地面</text>
+
+<!-- 车轮 -->
+<circle cx="215" cy="506" r="54" fill="#3A3A38"/><circle cx="215" cy="506" r="20" fill="#B9B7AE"/>
+<circle cx="1000" cy="506" r="54" fill="#3A3A38"/><circle cx="1000" cy="506" r="20" fill="#B9B7AE"/>
+<text x="215" y="630" text-anchor="middle" font-size="18" fill="#8A8880">前轮（车头侧）</text>
+<text x="1000" y="630" text-anchor="middle" font-size="18" fill="#8A8880">后轮（车尾侧）</text>
+
+<!-- 层 1：底板 -->
+<rect x="150" y="484" width="910" height="11" rx="2" fill="#CFE8F7" stroke="#5A9BC4" stroke-width="1.5"/>
+<text x="300" y="470" font-size="18" fill="#3C7EA8">底板（支架安装层：件 B / 红外件 / 灯托）</text>
+
+<!-- 层 2：二层亚克力板 -->
+<rect x="150" y="369" width="910" height="11" rx="2" fill="#CFE8F7" stroke="#5A9BC4" stroke-width="1.5"/>
+<text x="230" y="404" font-size="18" fill="#3C7EA8">二层亚克力板（电源 + 驱动层）</text>
+
+<!-- 二层板上的模块 -->
+<rect x="430" y="323" width="130" height="46" rx="3" fill="#DCEBFA" stroke="#3F7FBF" stroke-width="1.5"/>
+<text x="495" y="351" text-anchor="middle" font-size="19" fill="#2C5F91">TB6612</text>
+<rect x="590" y="317" width="170" height="52" rx="4" fill="#DCEBFA" stroke="#3F7FBF" stroke-width="1.5"/>
+<text x="675" y="348" text-anchor="middle" font-size="19" fill="#2C5F91">ZX-052 数显朝前</text>
+<rect x="790" y="301" width="200" height="68" rx="4" fill="#E8E4F5" stroke="#6B5CA8" stroke-width="1.5"/>
+<text x="890" y="329" text-anchor="middle" font-size="19" font-weight="bold" fill="#4A3F80">电池盒</text>
+<text x="890" y="356" text-anchor="middle" font-size="16" fill="#4A3F80">居中偏后 · 配重</text>
+
+<!-- 柱：二层板 → 主板 -->
+<rect x="193" y="287" width="13" height="82" fill="#E8E6DC" stroke="#B9B7AE" stroke-width="1.5"/>
+<rect x="1002" y="287" width="13" height="82" fill="#E8E6DC" stroke="#B9B7AE" stroke-width="1.5"/>
+<text x="220" y="330" font-size="18" fill="#7C7A72">M3×30 尼龙柱</text>
+
+<!-- 层 3：主板 -->
+<rect x="430" y="261" width="400" height="26" rx="3" fill="#2E3338"/>
+<text x="640" y="280" text-anchor="middle" font-size="19" fill="#FFFFFF">ESP32-S3 主板</text>
+<rect x="430" y="263" width="44" height="22" rx="2" fill="#F5C26B" stroke="#C08A2E" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="470" y="252" text-anchor="middle" font-size="16" fill="#8A5B10">天线</text>
+<text x="880" y="280" font-size="17" fill="#7C7A72">排针最高 ≈92</text>
+
+<!-- 柱：主板 → 洞洞板 -->
+<rect x="440" y="158" width="13" height="103" fill="#E8E6DC" stroke="#B9B7AE" stroke-width="1.5"/>
+<rect x="1010" y="158" width="13" height="103" fill="#E8E6DC" stroke="#B9B7AE" stroke-width="1.5"/>
+<text x="1032" y="200" font-size="17" fill="#7C7A72">M3×30</text>
+
+<!-- 层 4：洞洞板 -->
+<rect x="400" y="146" width="650" height="12" rx="2" fill="#F7E8C8" stroke="#C08A2E" stroke-width="1.5"/>
+<g fill="#B5473E">
+  <rect x="460" y="136" width="5" height="10"/><rect x="500" y="136" width="5" height="10"/><rect x="540" y="136" width="5" height="10"/><rect x="580" y="136" width="5" height="10"/><rect x="620" y="136" width="5" height="10"/><rect x="660" y="136" width="5" height="10"/><rect x="700" y="136" width="5" height="10"/><rect x="740" y="136" width="5" height="10"/><rect x="780" y="136" width="5" height="10"/><rect x="820" y="136" width="5" height="10"/>
+</g>
+<text x="390" y="156" text-anchor="end" font-size="18" fill="#8A5B10">顶层洞洞板（四轨 44 位·针尖朝上）</text>
+
+<!-- 高度刻度（右侧，按上表面距地） -->
+<g stroke="#8A8880" stroke-width="1.2">
+  <line x1="1063" y1="495" x2="1078" y2="495"/>
+  <line x1="1063" y1="484" x2="1078" y2="484"/>
+  <line x1="1063" y1="369" x2="1078" y2="369"/>
+  <line x1="1063" y1="261" x2="1078" y2="261"/>
+  <line x1="1063" y1="146" x2="1078" y2="146"/>
+</g>
+<text x="1086" y="522" font-size="18" fill="#5F5E5A">18 / 21</text>
+<text x="1086" y="374" font-size="18" fill="#5F5E5A">53</text>
+<text x="1086" y="266" font-size="18" fill="#5F5E5A">83</text>
+<text x="1086" y="151" font-size="18" fill="#5F5E5A">115</text>
+<text x="1010" y="592" font-size="17" fill="#8A8880">单位 mm（距地高度）</text>
+
+<text x="600" y="608" text-anchor="middle" font-size="20" fill="#5F5E5A">全高 ≈ 11.5cm，重心偏高 → 顶层只放电源轨，重件全部留在二层板　｜　两级层间柱均 M3×30（30 = 层间距）</text>
+</svg>
+</body></html>

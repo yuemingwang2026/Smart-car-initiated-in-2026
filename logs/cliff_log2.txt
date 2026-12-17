@@ -1,0 +1,36 @@
+>> 发送命令: 40  读取 30 秒
+★真遥控驾驶(ESP-NOW)：接收 T/S 差速，SW 按下/失联 500ms 自动停车；发 99 停
+RX cnt=2523 bad=0 seq=2522 T=+0 S=+0 SW=1 age=48ms US=113.8cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2543 bad=0 seq=2542 T=+0 S=+0 SW=1 age=45ms US=113.4cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2563 bad=0 seq=2562 T=+0 S=+0 SW=1 age=48ms US=113.4cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2583 bad=0 seq=2582 T=+0 S=+0 SW=1 age=48ms US=20.6cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2603 bad=0 seq=2602 T=+0 S=+0 SW=1 age=48ms US=113.4cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2623 bad=0 seq=2622 T=+0 S=+0 SW=1 age=48ms US=24.4cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2643 bad=0 seq=2642 T=+0 S=+0 SW=1 age=48ms US=113.4cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2663 bad=0 seq=2662 T=+0 S=+0 SW=1 age=48ms US=22.3cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2683 bad=0 seq=2682 T=+0 S=+0 SW=1 age=48ms US=22.3cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2703 bad=0 seq=2702 T=+0 S=+0 SW=1 age=48ms US=24.4cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2723 bad=0 seq=2722 T=+0 S=+0 SW=1 age=46ms US=24.4cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2743 bad=0 seq=2742 T=+0 S=+0 SW=1 age=49ms US=113.4cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2763 bad=0 seq=2762 T=+0 S=+0 SW=1 age=48ms US=60.5cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2783 bad=0 seq=2782 T=+0 S=+0 SW=1 age=49ms US=113.4cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2803 bad=0 seq=2802 T=+0 S=+0 SW=1 age=48ms US=59.2cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2823 bad=0 seq=2822 T=+0 S=+0 SW=1 age=45ms US=113.8cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2843 bad=0 seq=2842 T=+0 S=+0 SW=1 age=49ms US=58.7cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2863 bad=0 seq=2862 T=+0 S=+0 SW=1 age=49ms US=60.5cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2883 bad=0 seq=2882 T=+0 S=+0 SW=1 age=49ms US=113.8cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2903 bad=0 seq=2902 T=+0 S=+0 SW=1 age=49ms US=113.4cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2923 bad=0 seq=2922 T=+0 S=+0 SW=1 age=49ms US=113.4cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2943 bad=0 seq=2942 T=+0 S=+0 SW=1 age=49ms US=113.4cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2963 bad=0 seq=2962 T=+0 S=+0 SW=1 age=49ms US=113.4cm MAC=58:2A:BD:7D:37:1C
+RX cnt=2983 bad=0 seq=2982 T=+0 S=+0 SW=1 age=49ms US=57.9cm MAC=58:2A:BD:7D:37:1C
+[CLIFF] 防坠触发：TCRT 悬空 → 停车+红灯+蜂鸣
+[CLIFF] 四路恢复地面 → 解除防坠
+[CLIFF] 防坠触发：TCRT 悬空 → 停车+红灯+蜂鸣
+RX cnt=3003 bad=0 seq=3002 T=+0 S=+0 SW=1 age=49ms US=36.9cm MAC=58:2A:BD:7D:37:1C
+RX cnt=3023 bad=0 seq=3022 T=+0 S=+0 SW=1 age=49ms US=36.9cm MAC=58:2A:BD:7D:37:1C
+RX cnt=3043 bad=0 seq=3042 T=+0 S=+0 SW=1 age=49ms US=36.9cm MAC=58:2A:BD:7D:37:1C
+RX cnt=3063 bad=0 seq=3062 T=+0 S=+0 SW=1 age=48ms US=36.9cm MAC=58:2A:BD:7D:37:1C
+RX cnt=3083 bad=0 seq=3082 T=+0 S=+0 SW=1 age=49ms US=36.9cm MAC=58:2A:BD:7D:37:1C
+RX cnt=3103 bad=0 seq=3102 T=+0 S=+0 SW=1 age=49ms US=36.9cm MAC=58:2A:BD:7D:37:1C
+>> 结束

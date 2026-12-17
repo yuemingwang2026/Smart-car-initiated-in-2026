@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin:0; background:#ffffff; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+  svg { display:block; }
+</style>
+</head>
+<body>
+<svg width="1700" height="1215" viewBox="0 0 1700 1215" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="1700" height="1215" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="850" y="42" text-anchor="middle" font-size="24" font-weight="bold" fill="#1a237e">智能小车全车电路总图 V1（引脚冻结表 V2 · 2026-12-02）</text>
+  <text x="850" y="64" text-anchor="middle" font-size="13" fill="#666666">原理图式：以引脚对应关系为准 · 物理布局见加工图纸与二层板布局图</text>
+
+  <!-- ===================== 电源链（顶部） ===================== -->
+  <!-- 电池 -->
+  <rect x="40" y="110" width="170" height="75" rx="6" fill="#ffebee" stroke="#d32f2f" stroke-width="2"/>
+  <text x="125" y="133" text-anchor="middle" font-size="15" font-weight="bold" fill="#b71c1c">电池盒</text>
+  <text x="125" y="152" text-anchor="middle" font-size="13" fill="#333333">2×18650 串联</text>
+  <text x="125" y="171" text-anchor="middle" font-size="13" fill="#333333">7.4V · 2000mAh</text>
+
+  <!-- 电池 -> 二极管 -->
+  <line x1="210" y1="147" x2="248" y2="147" stroke="#d32f2f" stroke-width="3"/>
+  <!-- 1N5822 -->
+  <polygon points="248,132 248,162 282,147" fill="#d32f2f"/>
+  <line x1="282" y1="130" x2="282" y2="164" stroke="#d32f2f" stroke-width="3"/>
+  <text x="265" y="122" text-anchor="middle" font-size="13" font-weight="bold" fill="#d32f2f">1N5822</text>
+  <text x="265" y="190" text-anchor="middle" font-size="11" fill="#555555">白环端→开关侧</text>
+  <line x1="282" y1="147" x2="360" y2="147" stroke="#d32f2f" stroke-width="3"/>
+  <!-- 开关 -->
+  <rect x="360" y="127" width="90" height="40" rx="4" fill="#ffffff" stroke="#d32f2f" stroke-width="2"/>
+  <text x="405" y="152" text-anchor="middle" font-size="13" fill="#333333">船型开关</text>
+  <line x1="450" y1="147" x2="540" y2="147" stroke="#d32f2f" stroke-width="3"/>
+  <!-- 分岔点 -->
+  <circle cx="540" cy="147" r="5" fill="#d32f2f"/>
+  <text x="555" y="140" font-size="13" font-weight="bold" fill="#d32f2f">分岔点 ≈6.9V</text>
+  <text x="555" y="157" font-size="11" fill="#555555">焊接+热缩管</text>
+
+  <!-- 6.9V 上行到 TB6612 VM -->
+  <polyline points="540,147 540,82 830,82 830,360" fill="none" stroke="#d32f2f" stroke-width="3"/>
+  <text x="700" y="74" text-anchor="middle" font-size="12" fill="#d32f2f">≈6.9V → TB6612 VM（电机动力）</text>
+
+  <!-- ZX-052 支路 -->
+  <polyline points="540,147 540,220 680,220" fill="none" stroke="#d32f2f" stroke-width="3"/>
+  <rect x="680" y="192" width="230" height="58" rx="6" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="795" y="214" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">ZX-052 数显降压</text>
+  <text x="795" y="232" text-anchor="middle" font-size="11" fill="#555555">前中 · 输出复标 5.00V</text>
+  <line x1="910" y1="220" x2="980" y2="220" stroke="#ef6c00" stroke-width="3"/>
+  <!-- 洞洞板 -->
+  <rect x="980" y="192" width="270" height="58" rx="6" fill="#f1f8e9" stroke="#558b2f" stroke-width="2"/>
+  <text x="1115" y="212" text-anchor="middle" font-size="13" font-weight="bold" fill="#33691e">洞洞板（纯电源分配）</text>
+  <text x="1115" y="230" text-anchor="middle" font-size="10.5" fill="#444444">GND①10P · 5V 12P · 3.3V 10P · GND②12P</text>
+  <!-- 5.00V 回主板 -->
+  <polyline points="1250,220 1280,220 1280,338 320,338 320,360" fill="none" stroke="#ef6c00" stroke-width="3"/>
+  <text x="900" y="332" font-size="11" fill="#ef6c00">5.00V → 主板 5V 引脚 / 5V 轨</text>
+  <!-- 3V3 去 3.3V 轨 -->
+  <polyline points="200,360 200,348 1085,348 1085,250" fill="none" stroke="#00838f" stroke-width="3"/>
+  <text x="1092" y="300" font-size="11" fill="#00838f">3V3 → 3.3V 轨</text>
+  <!-- 5V 轨去 WS2812 -->
+  <polyline points="1250,240 1310,240 1310,430 1340,430" fill="none" stroke="#ef6c00" stroke-width="3"/>
+
+  <!-- GND 总线 -->
+  <line x1="60" y1="318" x2="1620" y2="318" stroke="#212121" stroke-width="3"/>
+  <text x="70" y="336" font-size="12" fill="#212121">GND 公共地总线</text>
+  <line x1="125" y1="185" x2="125" y2="318" stroke="#212121" stroke-width="3"/>
+  <line x1="795" y1="250" x2="795" y2="318" stroke="#212121" stroke-width="3"/>
+  <line x1="1160" y1="250" x2="1160" y2="318" stroke="#212121" stroke-width="3"/>
+  <line x1="500" y1="318" x2="500" y2="360" stroke="#212121" stroke-width="3"/>
+
+  <!-- ===================== ESP32 主板 ===================== -->
+  <rect x="40" y="360" width="600" height="520" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2.5"/>
+  <text x="340" y="388" text-anchor="middle" font-size="17" font-weight="bold" fill="#0d47a1">ESP32 主板（普中开发板）</text>
+
+  <rect x="60" y="406" width="8" height="16" fill="#1565c0"/>
+  <text x="78" y="419" font-size="12.5" fill="#1a237e">TB6612①（左轮）：AIN1=11 · AIN2=12 · PWMA=13</text>
+  <rect x="60" y="436" width="8" height="16" fill="#1565c0"/>
+  <text x="78" y="449" font-size="12.5" fill="#1a237e">TB6612②（右轮）：BIN1=16 · BIN2=18* · PWMB=45</text>
+  <rect x="60" y="466" width="8" height="16" fill="#1565c0"/>
+  <text x="78" y="479" font-size="12.5" fill="#1a237e">超声波：Trig=17 · Echo=18*</text>
+  <rect x="60" y="496" width="8" height="16" fill="#1565c0"/>
+  <text x="78" y="509" font-size="12.5" fill="#1a237e">红外避障：前 GPIO1 / GPIO10（直连）· 后 GPIO3（经分压）</text>
+  <rect x="60" y="526" width="8" height="16" fill="#1565c0"/>
+  <text x="78" y="539" font-size="12.5" fill="#1a237e">TCRT 防坠×4：GPIO39 / 40 / 41 / 42（ADC 模拟）</text>
+  <rect x="60" y="556" width="8" height="16" fill="#6a1b9a"/>
+  <text x="78" y="569" font-size="12.5" fill="#4a148c">I2C：SDA=14 · SCL=15（MPU 0x68 + OLED 0x3C）</text>
+  <rect x="60" y="586" width="8" height="16" fill="#1565c0"/>
+  <text x="78" y="599" font-size="12.5" fill="#1a237e">WS2812：GPIO48（串 1k）· 蜂鸣器 GPIO47（板载）</text>
+  <rect x="60" y="616" width="8" height="16" fill="#1565c0"/>
+  <text x="78" y="629" font-size="12.5" fill="#1a237e">软件万用表：探针 GPIO21 / GPIO38 · 电压表 GPIO4</text>
+  <rect x="60" y="646" width="8" height="16" fill="#9e9e9e"/>
+  <text x="78" y="659" font-size="12.5" fill="#616161">备用：GPIO2 / 21 / 38（GPIO4~9 板载器件可释放）</text>
+
+  <text x="70" y="700" font-size="11.5" fill="#b71c1c">* 待实测：Echo 若与 BIN2 同为 18 → BIN2 改 GPIO38（备用池有 38）</text>
+  <text x="70" y="725" font-size="11.5" fill="#37474f">所有信号电平 3.3V；5V 模块 DO 必须分压后进 GPIO</text>
+  <text x="70" y="750" font-size="11.5" fill="#37474f">引脚组 ↔ 右侧驱动框 / 底部传感器框同名对应（线色见图例）</text>
+
+  <!-- 主板 -> TB6612① 信号 stub -->
+  <line x1="640" y1="418" x2="680" y2="418" stroke="#1565c0" stroke-width="3"/>
+  <line x1="640" y1="448" x2="680" y2="448" stroke="#1565c0" stroke-width="3"/>
+
+  <!-- ===================== TB6612 ① ===================== -->
+  <rect x="680" y="360" width="300" height="180" rx="8" fill="#fff8e1" stroke="#ef6c00" stroke-width="2.5"/>
+  <text x="830" y="386" text-anchor="middle" font-size="15" font-weight="bold" fill="#e65100">TB6612 ①（左侧驱动）</text>
+  <text x="700" y="412" font-size="12.5" fill="#333333">VM ← ≈6.9V（红）· GND 公共地</text>
+  <text x="700" y="432" font-size="12.5" fill="#333333">VCC / STBY ← 3.3V（青）</text>
+  <text x="700" y="452" font-size="12.5" fill="#1565c0">PWMA=13 · AIN1=11 · AIN2=12（蓝）</text>
+  <text x="700" y="472" font-size="12.5" fill="#333333">AO1/AO2 → 左侧电机（TT×2）</text>
+  <text x="700" y="498" font-size="11" fill="#555555">通道→前后轮分配装车实测定稿</text>
+
+  <line x1="980" y1="430" x2="1010" y2="430" stroke="#d32f2f" stroke-width="3"/>
+  <text x="995" y="450" text-anchor="middle" font-size="10" fill="#d32f2f">VM并联</text>
+
+  <!-- ===================== TB6612 ② ===================== -->
+  <rect x="1010" y="360" width="300" height="180" rx="8" fill="#fff8e1" stroke="#ef6c00" stroke-width="2.5"/>
+  <text x="1160" y="386" text-anchor="middle" font-size="15" font-weight="bold" fill="#e65100">TB6612 ②（右侧驱动）</text>
+  <text x="1030" y="412" font-size="12.5" fill="#333333">VM ← ≈6.9V（与①并联）· GND 公共地</text>
+  <text x="1030" y="432" font-size="12.5" fill="#333333">VCC / STBY ← 3.3V（青）</text>
+  <text x="1030" y="452" font-size="12.5" fill="#1565c0">PWMB=45 · BIN1=16 · BIN2=18*（蓝）</text>
+  <text x="1030" y="472" font-size="12.5" fill="#333333">BO1/BO2 → 右侧电机（TT×2）</text>
+  <text x="1030" y="498" font-size="11" fill="#555555">BIN2 待实测（撞号则改 GPIO38）</text>
+
+  <!-- ===================== WS2812 ===================== -->
+  <rect x="1340" y="360" width="320" height="180" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2.5"/>
+  <text x="1500" y="386" text-anchor="middle" font-size="15" font-weight="bold" fill="#4a148c">WS2812 灯带（2 板×4 级联）</text>
+  <text x="1360" y="412" font-size="12.5" fill="#333333">数据：GPIO48 →1k→ 板1 IN → 板2 IN</text>
+  <text x="1360" y="432" font-size="12.5" fill="#333333">供电：5V轨 → 红黑线（板1 间跨 100µF）</text>
+  <text x="1360" y="452" font-size="12.5" fill="#333333">板 2 直连级联（无阻容）· NEO_GRB</text>
+  <text x="1360" y="472" font-size="12.5" fill="#333333">测试亮度 30% · 8 颗四色循环+流水</text>
+  <text x="1360" y="498" font-size="11" fill="#555555">VCC ← 橙线（5V 轨）· GND 公共地</text>
+
+  <!-- ===================== 遥控端 ===================== -->
+  <rect x="680" y="570" width="980" height="120" rx="8" fill="#fafafa" stroke="#757575" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="1170" y="596" text-anchor="middle" font-size="14" font-weight="bold" fill="#424242">遥控端 ESP32（不在车上 · ESP-NOW 2.4G 双向）</text>
+  <text x="1170" y="622" text-anchor="middle" font-size="12.5" fill="#333333">摇杆：VRx=34 · VRy=35 · SW=32（ADC）</text>
+  <text x="1170" y="646" text-anchor="middle" font-size="11.5" fill="#555555">待实测：摇杆 ADC 极值 · T14 遥控距离 ≥50m（PCB 天线净空：正前 30mm 禁金属）</text>
+
+  <!-- ===================== 注意事项 ===================== -->
+  <rect x="680" y="720" width="980" height="150" rx="8" fill="#fffde7" stroke="#f57f17" stroke-width="2"/>
+  <text x="700" y="746" font-size="14" font-weight="bold" fill="#e65100">注意与待实测项</text>
+  <text x="700" y="772" font-size="12.5" fill="#333333">① Echo 引脚实测后定：若与 BIN2 撞号（同 18）→ BIN2 改 GPIO38</text>
+  <text x="700" y="796" font-size="12.5" fill="#333333">② 后红外 5V 模块 DO → 1k+2k 分压 → GPIO3（禁直连 5V 电平）</text>
+  <text x="700" y="820" font-size="12.5" fill="#333333">③ 分岔点为全车最大电流：焊接 + 热缩管，勿用杜邦插接</text>
+  <text x="700" y="844" font-size="12.5" fill="#333333">④ ZX-052 只供 5V 系统；电机走 VM ≈6.9V 不经过它</text>
+
+  <!-- ===================== 传感器区 ===================== -->
+  <!-- TCRT -->
+  <rect x="40" y="910" width="400" height="210" rx="8" fill="#e0f7fa" stroke="#00838f" stroke-width="2.5"/>
+  <text x="240" y="936" text-anchor="middle" font-size="15" font-weight="bold" fill="#006064">TCRT×4 防坠（底板下四角·灯面朝下）</text>
+  <text x="60" y="962" font-size="12.5" fill="#333333">AO → GPIO39/40/41/42（蓝·模拟）</text>
+  <text x="60" y="982" font-size="12.5" fill="#333333">VCC ← 3.3V 轨（青）· GND 黑</text>
+  <text x="60" y="1002" font-size="12.5" fill="#333333">窗口离地 5~8mm（现装≈10mm 待实测黑白差）</text>
+  <text x="60" y="1022" font-size="12.5" fill="#333333">元件面朝下 · 旋钮端朝上、板外露空</text>
+  <text x="60" y="1042" font-size="12.5" fill="#333333">排针建议改焊线（防震+省高度）</text>
+  <text x="60" y="1080" font-size="11" fill="#555555">探测点贴板缘内侧 5~10mm · 悬出端走斜对角</text>
+
+  <!-- 红外避障 -->
+  <rect x="470" y="910" width="400" height="210" rx="8" fill="#e8eaf6" stroke="#3f51b5" stroke-width="2.5"/>
+  <text x="670" y="936" text-anchor="middle" font-size="15" font-weight="bold" fill="#283593">红外避障×4（竖装·中心≈33mm）</text>
+  <text x="490" y="962" font-size="12.5" fill="#333333">前×2（3.3V 模块）：GPIO1 / GPIO10 直连</text>
+  <text x="490" y="982" font-size="12.5" fill="#333333">后×2（5V 模块）：DO→1k+2k→GPIO3</text>
+  <text x="490" y="1002" font-size="12.5" fill="#333333">元件面（灯+电位器）朝车外</text>
+  <text x="490" y="1022" font-size="12.5" fill="#333333">前对内偏 12° · 后对平直</text>
+  <text x="490" y="1042" font-size="12.5" fill="#333333">左右等高≤2mm · 内缩 2~3cm · 灯面齐平车身</text>
+  <text x="490" y="1080" font-size="11" fill="#555555">标定：20cm 白墙调临界，同对两只一致</text>
+
+  <!-- 超声波 -->
+  <rect x="900" y="910" width="330" height="210" rx="8" fill="#e1f5fe" stroke="#0277bd" stroke-width="2.5"/>
+  <text x="1065" y="936" text-anchor="middle" font-size="15" font-weight="bold" fill="#01579b">超声波 HC-SR04（前架）</text>
+  <text x="920" y="962" font-size="12.5" fill="#333333">Trig=17 · Echo=18*（蓝）</text>
+  <text x="920" y="982" font-size="12.5" fill="#333333">VCC ← 5V 轨（橙）· GND 黑</text>
+  <text x="920" y="1002" font-size="12.5" fill="#333333">换能器中心离地 ≈88mm · 朝车头</text>
+  <text x="920" y="1022" font-size="12.5" fill="#333333">标定 20 / 40 / 60cm（T06）</text>
+  <text x="920" y="1080" font-size="11" fill="#555555">前方禁红外模块进波束锥（防假回波）</text>
+
+  <!-- I2C -->
+  <rect x="1260" y="910" width="400" height="210" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2.5"/>
+  <text x="1460" y="936" text-anchor="middle" font-size="15" font-weight="bold" fill="#4a148c">I2C 总线（SDA=14 · SCL=15）</text>
+  <text x="1280" y="962" font-size="12.5" fill="#333333">MPU6050 · 地址 0x68（姿态/零偏 T07）</text>
+  <text x="1280" y="982" font-size="12.5" fill="#333333">OLED SSD1306 · 地址 0x3C（屏显）</text>
+  <text x="1280" y="1002" font-size="12.5" fill="#333333">两器件并联同一总线（紫线）</text>
+  <text x="1280" y="1022" font-size="12.5" fill="#333333">MPU 贴底盘中心 · OLED 屏面朝上</text>
+  <text x="1280" y="1080" font-size="11" fill="#555555">上拉电阻板载 · 3.3V 供电</text>
+
+  <!-- ===================== 图例 ===================== -->
+  <rect x="40" y="1140" width="1620" height="50" rx="4" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="60" y="1158" width="22" height="12" fill="#d32f2f"/>
+  <text x="88" y="1169" font-size="12" fill="#333333">≈6.9V 动力电</text>
+  <rect x="220" y="1158" width="22" height="12" fill="#ef6c00"/>
+  <text x="248" y="1169" font-size="12" fill="#333333">5.00V 逻辑电</text>
+  <rect x="380" y="1158" width="22" height="12" fill="#00838f"/>
+  <text x="408" y="1169" font-size="12" fill="#333333">3.3V</text>
+  <rect x="500" y="1158" width="22" height="12" fill="#1565c0"/>
+  <text x="528" y="1169" font-size="12" fill="#333333">信号</text>
+  <rect x="620" y="1158" width="22" height="12" fill="#6a1b9a"/>
+  <text x="648" y="1169" font-size="12" fill="#333333">I2C</text>
+  <rect x="740" y="1158" width="22" height="12" fill="#212121"/>
+  <text x="768" y="1169" font-size="12" fill="#333333">GND 公共地</text>
+  <text x="920" y="1169" font-size="12" fill="#333333">带 * = 待实测项 · 电源链：电池 → 1N5822 → 开关 → 分岔点</text>
+
+  <text x="850" y="1206" text-anchor="middle" font-size="11" fill="#777777">生成于 2026-12-02 · 引脚来源：README 引脚冻结表 V2 + bench_test 固件源码 · 引脚如有变更请同步更新本图</text>
+</svg>
+</body>
+</html>

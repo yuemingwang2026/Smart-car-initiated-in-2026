@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#fff}</style>
+</head><body>
+<svg width="1200" height="640" viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg">
+<style>text{font-family:"Microsoft YaHei","SimHei",sans-serif}</style>
+<rect width="1200" height="640" fill="#FFFFFF"/>
+<defs>
+  <marker id="d2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3A3A38"/></marker>
+</defs>
+<text x="600" y="46" text-anchor="middle" font-size="30" font-weight="bold" fill="#2C2C2A">图 6　电源链（电池 → 开关 → SS34 → 分岔）</text>
+
+<!-- 电池 -->
+<rect x="80" y="250" width="180" height="80" rx="6" fill="#E8E4F5" stroke="#6B5CA8" stroke-width="2"/>
+<text x="170" y="284" text-anchor="middle" font-size="20" font-weight="bold" fill="#41348A">电池盒 7.4V</text>
+<text x="170" y="312" text-anchor="middle" font-size="16" fill="#41348A">2×18650 · XH2.54</text>
+<line x1="260" y1="290" x2="310" y2="290" stroke="#3A3A38" stroke-width="3" marker-end="url(#d2)"/>
+
+<!-- 开关 -->
+<rect x="315" y="262" width="90" height="56" rx="4" fill="#FFFFFF" stroke="#3A3A38" stroke-width="2"/>
+<text x="360" y="296" text-anchor="middle" font-size="18" fill="#2C2C2A">开关</text>
+<text x="360" y="248" text-anchor="middle" font-size="16" fill="#5F5E5A">船型开关</text>
+<line x1="405" y1="290" x2="452" y2="290" stroke="#3A3A38" stroke-width="3"/>
+
+<!-- SS34 二极管 -->
+<polygon points="456,272 456,308 500,290" fill="#FDEFE0" stroke="#B5473E" stroke-width="2"/>
+<line x1="500" y1="270" x2="500" y2="310" stroke="#B5473E" stroke-width="3"/>
+<text x="478" y="340" text-anchor="middle" font-size="17" fill="#8F2E22">白环朝负载</text>
+<line x1="500" y1="290" x2="596" y2="290" stroke="#3A3A38" stroke-width="3"/>
+<text x="478" y="248" text-anchor="middle" font-size="18" fill="#5F5E5A">SS34 防反接</text>
+
+<!-- 分岔点 -->
+<circle cx="620" cy="290" r="7" fill="#3A3A38"/>
+<text x="620" y="360" text-anchor="middle" font-size="17" fill="#5F5E5A">分岔点</text>
+
+<!-- 上分支 VM -->
+<polyline points="620,290 620,200 700,200" fill="none" stroke="#B5473E" stroke-width="3.5" marker-end="url(#d2)"/>
+<rect x="705" y="165" width="230" height="80" rx="6" fill="#DCEBFA" stroke="#3F7FBF" stroke-width="2"/>
+<text x="820" y="198" text-anchor="middle" font-size="20" font-weight="bold" fill="#2C5F91">TB6612 ×2 · VM</text>
+<text x="820" y="226" text-anchor="middle" font-size="16" fill="#2C5F91">左右两块，底层两翼</text>
+<text x="622" y="180" font-size="17" fill="#B5473E" transform="rotate(-90 622 245)"> </text>
+<text x="640" y="288" font-size="17" font-weight="bold" fill="#B5473E">20AWG 粗线</text>
+<text x="640" y="312" font-size="16" fill="#B5473E">直飞，不走轨</text>
+
+<!-- 下分支 5V -->
+<polyline points="620,290 620,400 700,400" fill="none" stroke="#185FA5" stroke-width="3" marker-end="url(#d2)"/>
+<rect x="705" y="370" width="180" height="70" rx="6" fill="#DCEBFA" stroke="#3F7FBF" stroke-width="2"/>
+<text x="795" y="400" text-anchor="middle" font-size="19" font-weight="bold" fill="#2C5F91">ZX-052</text>
+<text x="795" y="426" text-anchor="middle" font-size="16" fill="#2C5F91">输出调 5.00V</text>
+<line x1="885" y1="405" x2="960" y2="405" stroke="#3A3A38" stroke-width="3" marker-end="url(#d2)"/>
+<rect x="965" y="370" width="185" height="70" rx="6" fill="#2E3338"/>
+<text x="1057" y="400" text-anchor="middle" font-size="19" font-weight="bold" fill="#FFFFFF">主板 5V 脚</text>
+<text x="1057" y="426" text-anchor="middle" font-size="15" fill="#F5C26B">板载 3.3V 再降压</text>
+
+<!-- GND 汇流 -->
+<line x1="170" y1="330" x2="170" y2="490" stroke="#3A3A38" stroke-width="3"/>
+<line x1="170" y1="490" x2="1057" y2="490" stroke="#3A3A38" stroke-width="3"/>
+<line x1="820" y1="245" x2="820" y2="490" stroke="#3A3A38" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="795" y1="440" x2="795" y2="490" stroke="#3A3A38" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="1057" y1="440" x2="1057" y2="490" stroke="#3A3A38" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="170" cy="490" r="6" fill="#3A3A38"/>
+<text x="620" y="522" text-anchor="middle" font-size="18" font-weight="bold" fill="#2C2C2A">GND 汇流：全车 GND 单点汇于电池负极（头号坑：GND 未真共地 → 电机不转）</text>
+
+<!-- 底部注释 -->
+<text x="80" y="575" font-size="19" fill="#5F5E5A">· SS34 压降 0.2~0.3V：开关后 ≈ 总压，SS34 后 ≈ 总压 − 0.3V</text>
+<text x="80" y="608" font-size="19" fill="#5F5E5A">· 反接测试：红黑对调插一次，开关后应为 0V、SS34 不发热（见 9.2 上电五步）</text>
+</svg>
+</body></html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#fff}</style>
+</head><body>
+<svg width="1200" height="790" viewBox="0 0 1200 790" xmlns="http://www.w3.org/2000/svg">
+<style>text{font-family:"Microsoft YaHei","SimHei",sans-serif}</style>
+<rect width="1200" height="790" fill="#FFFFFF"/>
+<defs>
+  <marker id="m2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8A8880"/></marker>
+  <marker id="m3" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto-start-reverse"><path d="M0,0 L6,3 L0,6 Z" fill="#8A8880"/></marker>
+</defs>
+<text x="600" y="46" text-anchor="middle" font-size="30" font-weight="bold" fill="#2C2C2A">图 3　顶层洞洞板布局（纯电源分配板）· 定案 2026-11-23</text>
+<text x="600" y="76" text-anchor="middle" font-size="18" fill="#8A8880">90 × 70mm · 四条公针轨共 44 位 · 板背 φ0.8mm 铜线母线逐脚焊通 · 信号 14 根全部杜邦直连主板，不上板</text>
+
+<!-- 车头箭头 -->
+<line x1="450" y1="128" x2="450" y2="98" stroke="#2C2C2A" stroke-width="3" marker-end="url(#m2)"/>
+<text x="450" y="92" text-anchor="middle" font-size="17" font-weight="bold" fill="#2C2C2A">车头（天线端）</text>
+
+<!-- ============ 洞洞板外框 ============ -->
+<rect x="170" y="130" width="560" height="435" rx="8" fill="#F7F4EC" stroke="#A08A6A" stroke-width="2.5"/>
+<text x="184" y="156" font-size="16" fill="#A08A6A">洞洞板 90 × 70（酚醛纸板，黄色面为插针面）</text>
+
+<!-- GND轨① 10P 前缘 -->
+<rect x="200" y="176" width="500" height="34" rx="3" fill="#E8E8E8" stroke="#5F5E5A" stroke-width="2"/>
+<g fill="#3A3A38">
+  <circle cx="240" cy="193" r="6"/><circle cx="292" cy="193" r="6"/><circle cx="344" cy="193" r="6"/><circle cx="396" cy="193" r="6"/><circle cx="448" cy="193" r="6"/><circle cx="500" cy="193" r="6"/><circle cx="552" cy="193" r="6"/><circle cx="604" cy="193" r="6"/><circle cx="656" cy="193" r="6"/><circle cx="700" cy="193" r="6"/>
+</g>
+<text x="184" y="198" text-anchor="end" font-size="17" font-weight="bold" fill="#2C2C2A">GND 轨① 10P</text>
+
+<!-- 5V 轨 12P -->
+<rect x="200" y="256" width="500" height="34" rx="3" fill="#FDE8E6" stroke="#B5473E" stroke-width="2"/>
+<g fill="#B5473E">
+  <circle cx="240" cy="273" r="6"/><circle cx="292" cy="273" r="6"/><circle cx="344" cy="273" r="6"/><circle cx="396" cy="273" r="6"/><circle cx="448" cy="273" r="6"/><circle cx="500" cy="273" r="6"/><circle cx="552" cy="273" r="6"/><circle cx="604" cy="273" r="6"/><circle cx="656" cy="273" r="6"/><circle cx="708" cy="273" r="6"/>
+</g>
+<text x="184" y="278" text-anchor="end" font-size="17" font-weight="bold" fill="#B5473E">5V 轨 12P</text>
+
+<!-- 3.3V 轨 10P -->
+<rect x="200" y="336" width="500" height="34" rx="3" fill="#E6EEFB" stroke="#3C6EA8" stroke-width="2"/>
+<g fill="#3C6EA8">
+  <circle cx="240" cy="353" r="6"/><circle cx="292" cy="353" r="6"/><circle cx="344" cy="353" r="6"/><circle cx="396" cy="353" r="6"/><circle cx="448" cy="353" r="6"/><circle cx="500" cy="353" r="6"/><circle cx="552" cy="353" r="6"/><circle cx="604" cy="353" r="6"/><circle cx="656" cy="353" r="6"/><circle cx="700" cy="353" r="6"/>
+</g>
+<text x="184" y="358" text-anchor="end" font-size="17" font-weight="bold" fill="#3C6EA8">3.3V 轨 10P</text>
+
+<!-- GND轨② 12P 后缘 -->
+<rect x="200" y="416" width="500" height="34" rx="3" fill="#E8E8E8" stroke="#5F5E5A" stroke-width="2"/>
+<g fill="#3A3A38">
+  <circle cx="240" cy="433" r="6"/><circle cx="292" cy="433" r="6"/><circle cx="344" cy="433" r="6"/><circle cx="396" cy="433" r="6"/><circle cx="448" cy="433" r="6"/><circle cx="500" cy="433" r="6"/><circle cx="552" cy="433" r="6"/><circle cx="604" cy="433" r="6"/><circle cx="656" cy="433" r="6"/><circle cx="708" cy="433" r="6"/>
+</g>
+<text x="184" y="438" text-anchor="end" font-size="17" font-weight="bold" fill="#2C2C2A">GND 轨② 12P</text>
+
+<!-- 轨间距标注 -->
+<line x1="170" y1="176" x2="170" y2="450" stroke="#8A8880" stroke-width="1" marker-start="url(#m3)" marker-end="url(#m2)"/>
+<text x="120" y="320" text-anchor="middle" font-size="15" fill="#8A8880">轨间约</text>
+<text x="120" y="340" text-anchor="middle" font-size="15" fill="#8A8880">7~8 孔</text>
+<!-- 板宽标注 -->
+<line x1="200" y1="490" x2="700" y2="490" stroke="#8A8880" stroke-width="1.2" marker-start="url(#m3)" marker-end="url(#m2)"/>
+<text x="450" y="514" text-anchor="middle" font-size="17" fill="#5F5E5A">90mm（约 34 孔，孔距 2.54）</text>
+<line x1="750" y1="130" x2="750" y2="565" stroke="#8A8880" stroke-width="1.2" marker-start="url(#m3)" marker-end="url(#m2)"/>
+<text x="774" y="352" font-size="17" fill="#5F5E5A">70mm</text>
+<text x="450" y="546" text-anchor="middle" font-size="16" fill="#B5473E">插针面朝上（公针尖朝上）· 焊接面朝下（板背焊母线）· 杜邦母线从上面插取电</text>
+
+<!-- ============ 右侧要点栏 ============ -->
+<line x1="810" y1="130" x2="810" y2="580" stroke="#D3D1C7" stroke-width="1"/>
+<text x="835" y="160" font-size="19" font-weight="bold" fill="#2C2C2A">供电与取电</text>
+<text x="835" y="196" font-size="16" fill="#5F5E5A">· 5V 轨 ← ZX-052 OUT</text>
+<text x="835" y="224" font-size="16" fill="#5F5E5A">· 3.3V 轨 ← 主板 3.3V 脚</text>
+<text x="835" y="252" font-size="16" fill="#5F5E5A">· GND 轨 ← 电源入口 GND</text>
+<text x="835" y="280" font-size="16" fill="#5F5E5A">　（全车 GND 单点汇于电池负极）</text>
+<text x="835" y="324" font-size="16" fill="#5F5E5A">· 各传感器/灯的 VCC、GND</text>
+<text x="835" y="352" font-size="16" fill="#5F5E5A">　从对应轨用杜邦母线取电</text>
+<text x="835" y="396" font-size="16" fill="#5F5E5A">· 44 位含备用约 12 位</text>
+<text x="835" y="424" font-size="16" fill="#5F5E5A">　留扩展余量</text>
+
+<text x="835" y="470" font-size="17" font-weight="bold" fill="#B5473E">本板没有的</text>
+<text x="835" y="500" font-size="16" fill="#5F5E5A">· 无信号排针（14 根信号线</text>
+<text x="835" y="528" font-size="16" fill="#5F5E5A">　杜邦直连主板）</text>
+<text x="835" y="556" font-size="16" fill="#5F5E5A">· 无分压电阻（主板侧处理）</text>
+<text x="835" y="584" font-size="16" fill="#5F5E5A">· 无 VM（电机粗线不走轨）</text>
+
+<!-- ============ 板背母线小图 ============ -->
+<text x="450" y="596" text-anchor="middle" font-size="19" font-weight="bold" fill="#2C2C2A">板背母线做法</text>
+<rect x="240" y="616" width="420" height="110" rx="6" fill="#FAF8F2" stroke="#A08A6A" stroke-width="1.5"/>
+<g fill="none" stroke="#C87A2E" stroke-width="4">
+  <line x1="270" y1="640" x2="630" y2="640"/>
+  <line x1="270" y1="672" x2="630" y2="672"/>
+  <line x1="270" y1="704" x2="630" y2="704"/>
+</g>
+<circle cx="450" cy="640" r="5" fill="#B5473E"/>
+<circle cx="450" cy="672" r="5" fill="#B5473E"/>
+<circle cx="450" cy="704" r="5" fill="#B5473E"/>
+<text x="680" y="646" font-size="15" fill="#C87A2E">每条轨 = φ0.8mm 裸铜线贯通，</text>
+<text x="680" y="668" font-size="15" fill="#C87A2E">与每个焊盘逐脚焊死；</text>
+<text x="680" y="694" font-size="15" fill="#C87A2E">● 为该轨电源进线焊点</text>
+
+<!-- ============ 底部验通 ============ -->
+<text x="80" y="760" font-size="17" fill="#B5473E">蜂鸣档验通标准：同轨任意两针之间应导通；相邻不同轨之间应不通。四条轨各验 3 段（头-中、中-尾、头-尾）。</text>
+</svg>
+</body></html>

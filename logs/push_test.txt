@@ -1,0 +1,15 @@
+ 23  摇杆 ADC 标定（T13）
+ 24  ADC 引脚扫描 33/34/35/36/39（T13 诊断）
+ 90  ★真遥控发送：20Hz 广播 T/S/SW，OLED 显示本地状态，发 99 停
+TX T=  -3 S=  +3 SW=1 seq=91 ok=90 fail=0
+TX T=  -3 S=  +3 SW=1 seq=191 ok=190 fail=0
+TX T=  +0 S=  +0 SW=1 seq=291 ok=290 fail=0
+TX T=  +0 S=  +0 SW=1 seq=391 ok=390 fail=0
+TX T=  -3 S=  +0 SW=1 seq=491 ok=490 fail=0
+TX T=  +0 S=  +0 SW=1 seq=591 ok=590 fail=0
+TX T=  +0 S=  +0 SW=1 seq=691 ok=690 fail=0
+TX T=  +0 S=-100 SW=1 seq=791 ok=790 fail=0
+TX T=  -3 S=  +0 SW=1 seq=891 ok=890 fail=0
+TX T=  -4 S=  +4 SW=1 seq=991 ok=990 fail=0
+TX T=  -3 S=  +3 SW=1 seq=1091 ok=1090 fail=0
+TX T=  -3 S=  +3 SW=1 seq=1191 ok=1190 fail=0

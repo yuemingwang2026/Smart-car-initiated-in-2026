@@ -1,0 +1,50 @@
+>> 发送命令: 40  读取 45 秒
+★真遥控驾驶(ESP-NOW)：接收 T/S 差速，SW 按下/失联 500ms 自动停车；发 99 停
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=27000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=28000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=29000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=30000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=31000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=32000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=33000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=34000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=35000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=36000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=37000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=38000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=39000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=40000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=41000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=42000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=43000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=44000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=45000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=46000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=47000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=48000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=49000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=50000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=51000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=52000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=53000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=54000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=55000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=56000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=57000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=58000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=59000ms US=-1.0cm MAC=00:00:00:00:00:00
+RX cnt=0 bad=0 seq=0 T=+0 S=+0 SW=1 age=60000ms US=-1.0cm MAC=00:00:00:00:00:00
+[RC] 摇杆回中 → 允许驱动（此后保持放行）
+RX cnt=3 bad=0 seq=2 T=+0 S=+0 SW=1 age=43ms US=61.2cm MAC=58:2A:BD:7D:37:1C
+RX cnt=23 bad=0 seq=22 T=+0 S=+0 SW=1 age=40ms US=61.6cm MAC=58:2A:BD:7D:37:1C
+RX cnt=43 bad=0 seq=42 T=+0 S=+0 SW=1 age=44ms US=61.2cm MAC=58:2A:BD:7D:37:1C
+RX cnt=63 bad=0 seq=62 T=+0 S=+0 SW=1 age=44ms US=61.2cm MAC=58:2A:BD:7D:37:1C
+RX cnt=83 bad=0 seq=82 T=+0 S=+0 SW=1 age=41ms US=61.2cm MAC=58:2A:BD:7D:37:1C
+RX cnt=103 bad=0 seq=102 T=+0 S=+0 SW=1 age=44ms US=60.8cm MAC=58:2A:BD:7D:37:1C
+RX cnt=123 bad=0 seq=122 T=+0 S=+0 SW=1 age=43ms US=61.6cm MAC=58:2A:BD:7D:37:1C
+RX cnt=143 bad=0 seq=142 T=+0 S=+0 SW=1 age=44ms US=60.8cm MAC=58:2A:BD:7D:37:1C
+RX cnt=163 bad=0 seq=162 T=+0 S=+0 SW=1 age=44ms US=60.3cm MAC=58:2A:BD:7D:37:1C
+RX cnt=183 bad=0 seq=182 T=+0 S=+0 SW=1 age=45ms US=59.9cm MAC=58:2A:BD:7D:37:1C
+RX cnt=203 bad=0 seq=202 T=+0 S=+0 SW=1 age=45ms US=57.9cm MAC=58:2A:BD:7D:37:1C
+RX cnt=223 bad=0 seq=222 T=+0 S=+0 SW=1 age=45ms US=57.7cm MAC=58:2A:BD:7D:37:1C
+>> 结束

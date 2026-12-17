@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能小车接线速查卡 · 2026-12-10 封板版</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; max-width: 1080px; margin: 0 auto; padding: 20px; color: #1a1a1a; background: #fff; line-height: 1.5; font-size: 14px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 0 0 10px; padding: 6px 10px; background: #1a1a1a; color: #fff; border-radius: 6px; }
+h3 { font-size: 15px; margin: 14px 0 6px; }
+.sub { color: #666; font-size: 13px; margin-bottom: 14px; }
+.warn { background: #fff3cd; border-left: 4px solid #e0a800; padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+.danger { background: #fdecea; border-left: 4px solid #d32f2f; padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+.ok { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+section { margin-bottom: 22px; break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 13px; }
+th, td { border: 1px solid #bbb; padding: 6px 9px; text-align: left; vertical-align: top; }
+th { background: #f0f0f0; font-weight: 600; }
+td:first-child { white-space: nowrap; }
+.thick { color: #c62828; font-weight: 600; }
+.sig { color: #1565c0; }
+code { background: #f4f4f4; padding: 1px 5px; border-radius: 3px; font-family: Consolas, monospace; }
+.pill { display: inline-block; background: #1a1a1a; color: #fff; padding: 1px 7px; border-radius: 10px; font-size: 12px; margin-right: 6px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.box { border: 1px solid #bbb; border-radius: 6px; padding: 10px 12px; }
+ul { margin: 6px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+.foot { font-size: 12px; color: #666; border-top: 1px solid #ccc; padding-top: 10px; margin-top: 20px; }
+@media print { body { padding: 0; } h2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+
+<h1>智能小车接线速查卡</h1>
+<div class="sub">2026-12-10 封板版 · 拆焊重新布线专用 · 与固件引脚宏、README 冻结表逐项核对一致</div>
+
+<div class="danger"><b>三条铁律（布线前先记住）</b><br>
+① 全程断电操作，接完再上电　② 插 USB 调试必拔 ZX-052 的 OUT 插头（2Pin 一起拔）　③ 动力（VM / 动力地）用粗线，信号用杜邦，绝不混用</div>
+
+<section>
+<h2>一、电源链与接地总览</h2>
+<div class="warn">
+<b>主电源：</b>电池 7.4V → SS34/1N5822（<b>白环/阴极朝开关</b>）→ 船型开关 → 分岔点 → 两板 VM + ZX-052 IN+<br>
+<b>5V/3.3V：</b>ZX-052 OUT+ → 主板 5V 脚（板载稳压 → 3.3V 供全车逻辑）；OUT− → 主板 GND<br>
+<b>双源纪律：</b>USB 供电时拔 OUT 插头；共地靠 <code>IN− → 洞洞板 GND → 主板 GND</code> 粗线链维持，拔插头不会让逻辑地悬空。
+</div>
+<div class="grid">
+<div class="box">
+<h3>粗线（≥1mm²，越短越直）</h3>
+<ul>
+<li>电池正 → 二极管 → 开关 → 分岔 → 两板 <b>VM</b></li>
+<li>两板 <b>GND①</b>（靠 VM 那颗）→ 汇入 <b>IN−</b>/电池负</li>
+<li>昨晚那根 <b>IN− → 洞洞板 GND</b>（保留）</li>
+</ul>
+</div>
+<div class="box">
+<h3>杜邦线（信号级小电流）</h3>
+<ul>
+<li>两板 VCC / STBY ← 3.3V</li>
+<li>两板 <b>GND②</b>（靠信号那颗）→ 洞洞板 GND</li>
+<li>所有 GPIO 信号线</li>
+</ul>
+</div>
+</div>
+<div class="danger"><b>IN− 端子别塞 4 根粗线：</b>左右板 GND① 先拧/焊成一根再进 IN−（变 3 根）。硬塞会虚接 = PWMB 掉线同类隐患。</div>
+</section>
+
+<section>
+<h2>二、双 TB6612 驱动模块</h2>
+<div class="ok">定案：一块板管一侧、同侧两轮并接同一输出、<b>无锡桥</b>。左右信号线不要接串（发 06 若右轮也转就是串了）。</div>
+<div class="grid">
+<div class="box">
+<h3>左板（左前 + 左后）</h3>
+<table>
+<tr><th>引脚</th><th>接到</th><th>线型</th></tr>
+<tr><td>VM</td><td>开关后电池正</td><td class="thick">粗线焊接</td></tr>
+<tr><td>GND①</td><td>IN− / 电池负</td><td class="thick">粗线焊接</td></tr>
+<tr><td>GND②</td><td>洞洞板 GND 轨</td><td class="sig">杜邦</td></tr>
+<tr><td>VCC</td><td>3.3V 轨</td><td class="sig">杜邦</td></tr>
+<tr><td>STBY</td><td>3.3V 轨</td><td class="sig">杜邦</td></tr>
+<tr><td>AIN1</td><td><code>GPIO11</code></td><td class="sig">杜邦</td></tr>
+<tr><td>AIN2</td><td><code>GPIO12</code></td><td class="sig">杜邦</td></tr>
+<tr><td>PWMA</td><td><code>GPIO13</code></td><td class="sig">杜邦</td></tr>
+<tr><td>AO1/AO2</td><td>左前 + 左后电机</td><td>红并红→AO1，黑并黑→AO2</td></tr>
+</table>
+</div>
+<div class="box">
+<h3>右板（右前 + 右后）</h3>
+<table>
+<tr><th>引脚</th><th>接到</th><th>线型</th></tr>
+<tr><td>VM</td><td>开关后电池正</td><td class="thick">粗线焊接</td></tr>
+<tr><td>GND①</td><td>IN− / 电池负</td><td class="thick">粗线焊接</td></tr>
+<tr><td>GND②</td><td>洞洞板 GND 轨</td><td class="sig">杜邦</td></tr>
+<tr><td>VCC</td><td>3.3V 轨</td><td class="sig">杜邦</td></tr>
+<tr><td>STBY</td><td>3.3V 轨</td><td class="sig">杜邦</td></tr>
+<tr><td>BIN1</td><td><code>GPIO16</code></td><td class="sig">杜邦</td></tr>
+<tr><td>BIN2</td><td><code>GPIO18</code></td><td class="sig">杜邦（2026-12-10 起 ECHO 移至 21，不再共用）</td></tr>
+<tr><td>PWMB</td><td><code>GPIO45</code></td><td class="sig">杜邦 · strap 脚，<b>禁外接上拉</b></td></tr>
+<tr><td>BO1/BO2</td><td>右前 + 右后电机</td><td>红并红→BO1，黑并黑→BO2</td></tr>
+</table>
+</div>
+</div>
+<div class="warn">
+<b>两个 GND 分清：</b>靠 VM/VCC 那颗 = GND①（动力地，粗线回电池负）；靠 AIN/PWM 那颗 = GND②（信号地，杜邦回洞洞板）。内部连通，但布线必须分工。分不清就蜂鸣档量：靠近 VM 排针的是 GND①。<br>
+<b>STBY 要 3.3V 不是 5V：</b>3.3V 轨需分 4 口（两板 VCC + 两板 STBY），漏一个就不转。<br>
+<b>电机线方向：</b>四轮已调成朝前，重新布线时按当前实际线序接回、<b>勿再对调</b>。
+</div>
+</section>
+
+<section>
+<h2>三、MPU6050 —— 本项目已移除（2026-12-10 定案）</h2>
+<div class="ok">小车项目<b>不接 MPU</b>：5 根线全不焊；I2C 总线（<code>GPIO14/15</code>）与 3.3V 轨保留给 OLED。<b>固件一字不改、不用重烧</b>：上电不碰 MPU，<code>14/15/16</code> 三条命令别发（打印无响应后返回，不崩）；<code>02</code> 看不到 0x68、<code>03</code> OLED 正常、<code>00</code> 菜单正常，均为预期表现。</div>
+<div class="warn">已用 3M 胶平贴的模块<b>不撕</b>（撕了留胶），空贴封入板内即可，不接线不供电=死重。MPU 姿态测试移到其他项目（五年愿景飞控种子不变），直行靠开环硬件对称，落地若固定偏一边再加静态补偿（慢侧 +2~3%）。</div>
+</section>
+
+<section>
+<h2>四、传感器（今日定案：全部 3.3V，电源/地并成 2 根总线）</h2>
+<div class="ok">4 TCRT + 4 红外全部 3.3V 供电 → 并成一根 VCC 总线 + 一根 GND 总线（0.5mm²），沿途抽头到各模块。<b>信号线一律独立，不并。</b></div>
+<table>
+<tr><th>模块</th><th>电源/地</th><th>信号 → GPIO</th><th>要点</th></tr>
+<tr><td>TCRT 前左</td><td>3.3V / GND 总线</td><td><code>GPIO39</code></td><td>D0 接入，A0 悬空</td></tr>
+<tr><td>TCRT 前右</td><td>3.3V / GND 总线</td><td><code>GPIO40</code></td><td>离地 6~10mm，四路高度差 ≤0.5mm</td></tr>
+<tr><td>TCRT 后左</td><td>3.3V / GND 总线</td><td><code>GPIO41</code></td><td>遮光筒 φ5×5 防反光直射</td></tr>
+<tr><td>TCRT 后右</td><td>3.3V / GND 总线</td><td><code>GPIO42</code></td><td></td></tr>
+<tr><td>红外 前左</td><td>3.3V / GND 总线</td><td><code>GPIO1</code></td><td>外偏 10~15°</td></tr>
+<tr><td>红外 前右</td><td>3.3V / GND 总线</td><td><code>GPIO10</code></td><td>外偏 10~15°</td></tr>
+<tr><td>红外 后两</td><td>3.3V / GND 总线</td><td><code>GPIO3</code>（两路 OUT 并联）</td><td>镜像外偏 10~15°，同对两只电位器分别标定</td></tr>
+</table>
+<div class="danger"><b>后红外 3.3V 免分压：</b>输出高≈3.3V，可直接进 GPIO。README 第 246 行"VCC 接 5V + 10k/15k 分压"是旧表述，<b>已废弃</b>——全车统一 3.3V。若落地实测 3.3V 距离实在不够，再单独升 5V + 分压。<br>
+<b>红外支架孔位必须可调：</b>单孔/长圆孔，靠一颗半松螺丝转板调角，禁两孔死固定。</div>
+</section>
+
+<section>
+<h2>五、5V 分配（主板四对 5V/GND 内部连通，同一节点）</h2>
+<table>
+<tr><th>对</th><th>用途</th><th>接法</th></tr>
+<tr><td>①</td><td>5V 输入</td><td>ZX-052 OUT+ → 主板 5V，OUT− → 主板 GND</td></tr>
+<tr><td>②</td><td>超声波（普中 RCWL-9610A）</td><td>VCC→<b>3.3V</b>，GND→GND，Trig→<code>GPIO17</code>，Echo 普通杜邦直连 <code>GPIO21</code>（<b>免分压、免电阻</b>）</td></tr>
+<tr><td>③ / ④</td><td>LED 两块板共 8 颗</td><td>A：红→5V（带 100µF，+接红/−接黑）、黑→GND；B：红→5V、黑→GND，无第二电容。数据级联：<code>GPIO48</code>→A 的 IN，A 的 OUT→B 的 IN，B 的 OUT 悬空。数据线普通杜邦、无电阻。</td></tr>
+<tr><td>④</td><td>备用</td><td>空着即可</td></tr>
+</table>
+<div class="warn">
+<b>超声波免电阻依据：</b>普中 RCWL-9610A 实测 3.3V 供电时 ECHO 输出 3.3V，可直连 GPIO（2026-11-10 实证）。<b>禁接 5V</b>：5V 供电时 ECHO≈5V，会伤 GPIO；已买的 1k 电阻留备用。ECHO=21 与 BIN2=18 已分开，无撞脚、无需切脚。<br>
+<b>LED：</b>两块 4 位板合计 8 颗，固件已全驱（NUM_LEDS=8，2026-12-10 烧录）。板 2 不补电容；数据线用普通杜邦、无电阻（弃用坏的那根 1k 黄线）；亮度已限 25%，电池供电正常，USB 调试仍别长时间满白。<br>
+<b>蜂鸣器：</b>GPIO47，板载 J5 的 BP 针跳线。
+</div>
+</section>
+
+<section>
+<h2>六、洞洞板（收缩为 3.3V + GND 两轨）</h2>
+<div class="box">
+建议 <b>45×35mm</b>（原 90×70 缩一半），两轨各 9P、2.54mm 间距、板背 0.8mm 铜线焊通。<br>
+<b>3.3V 轨：</b>主板 3.3V 进线 / 传感器总线 / 左板 VCC·STBY / 右板 VCC·STBY / 备用×2<br>
+<b>GND 轨：</b>IN− 粗线 / 主板 GND / 传感器 GND 总线 / 左右板 GND② / OLED / 备用×2<br>
+<b>天线净空：</b>前缘（靠车头天线端）不动，只往后缘缩。焊完逐轨蜂鸣档验通、相邻轨量"不通"。<b>VM 与动力地一律不进这两轨。</b>
+</div>
+</section>
+
+<section>
+<h2>七、GPIO 速查（全部）</h2>
+<table>
+<tr><th>功能</th><th>GPIO</th><th>功能</th><th>GPIO</th></tr>
+<tr><td>左 AIN1/AIN2/PWMA</td><td>11 / 12 / 13</td><td>右 BIN1/BIN2/PWMB</td><td>16 / 18 / 45</td></tr>
+<tr><td>超声 Trig / Echo</td><td>17 / 21</td><td>I2C SDA / SCL</td><td>14 / 15</td></tr>
+<tr><td>TCRT 前左/前右/后左/后右</td><td>39 / 40 / 41 / 42</td><td>红外 左/右/后并联</td><td>1 / 10 / 3</td></tr>
+<tr><td>WS2812 数据</td><td>48</td><td>蜂鸣器</td><td>47</td></tr>
+<tr><td>遥控 VRx / VRy / SW</td><td>34 / 35 / 32</td><td>备用</td><td>2 / 38</td></tr>
+</table>
+<div class="sub">遥控端为经典 ESP32-WROOM-32E：34/35 是 ADC1（WiFi 开启仍可用）；禁用 ADC2（GPIO11~20）。</div>
+</section>
+
+<section>
+<h2>八、接线后验证（下周复测前先做）</h2>
+<ul>
+<li>断电蜂鸣档：电池负 ↔ 洞洞板 GND ↔ 主板 GND ↔ 两板 GND①/②，任意两点都响</li>
+<li>新加粗线：左板 GND① ↔ IN−、右板 GND① ↔ IN− 都响，且轻拽不松</li>
+<li>VM 对 GND：闭合开关 ≈7.2V；两板 VCC/STBY = 3.3V（不是 5V）</li>
+<li>上电瞬间：无烟味、无自转、串口不刷屏重启；发 <code>00</code> 菜单正常</li>
+</ul>
+</section>
+
+<div class="foot">本卡依据 firmware/src/main.cpp 引脚宏 + README 引脚冻结表 V2 + 2026-12-04~10 调试定案整理；2026-12-10 去 MPU 封板。改动时同步更新固件与文档，保证草图、引脚表、程序三者一致。Ctrl+P 可打印。</div>
+
+</body>
+</html>

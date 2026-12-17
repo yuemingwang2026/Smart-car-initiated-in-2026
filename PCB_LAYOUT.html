@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>车身布局 · V4（实物适配版 · 三层堆叠）</title>
+<style>
+  body { font-family: "Microsoft YaHei", sans-serif; color: #2C2C2A; max-width: 800px; margin: 0 auto; padding: 24px 16px; background: #fff; }
+  h1 { font-size: 20px; font-weight: 500; } h2 { font-size: 16px; font-weight: 500; margin-top: 34px; }
+  h3 { font-size: 14px; font-weight: 500; margin-top: 20px; }
+  p, li { font-size: 14px; line-height: 1.7; }
+  .meta { color: #5F5E5A; font-size: 13px; }
+  .warn { background: #FCEBEB; border: 1px solid #E24B4A; border-radius: 8px; padding: 10px 14px; }
+  .note { background: #F4F7FB; border: 1px solid #185FA5; border-radius: 8px; padding: 10px 14px; }
+  .tip { background: #F0F7F2; border: 1px solid #0F6E56; border-radius: 8px; padding: 10px 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; }
+  th, td { border: 1px solid #C9C7BD; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #F1EFE8; font-weight: 500; }
+  svg { max-width: 100%; height: auto; border: 1px solid #D3D1C7; border-radius: 12px; }
+</style>
+</head>
+<body>
+<h1>车身布局 · V4（实物适配版 · 三层堆叠）</h1>
+<p class="meta">2026-11-18 · 依据实车照片（IMG_2434/2435/2436/2438）与引脚冻结表 V2 · 车架：亚克力双层，M3 尼龙柱支撑</p>
+
+<div class="note"><b>V4 相对 V3 的五处改动（都由实物决定）</b><br>
+① <b>天线位置已确认</b>：ESP32-S3-WROOM-1 模块（板中偏右）的天线在<b>TF 卡座 / Camera 排线那一端</b>，USB 双口在相反一端 → 装车时<b>TF 卡端朝车头</b>。<br>
+② <b>改为三层堆叠</b>：顶层洞洞板（接线枢纽，前部开缺口避天线）+ 中层 ESP32 + 底层电源/驱动。<br>
+③ <b>TCRT 确定为 4 只</b>，装四轮迹线（不是前后中置）。<br>
+④ <b>四路红外明确分配</b>：蓝色 2 只 3.3V 直连（前置），黑色 2 只 5V + 分压（后置）。<br>
+⑤ <b>板载资源复用</b>：蜂鸣器用板上 BZ1（不接 GPIO47 外置）、J3 四针白座试做 I2C 座；板载继电器不接 IN 即永久闲置。</div>
+
+<h2>一、三层堆叠侧视</h2>
+<svg viewBox="0 0 680 300" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+  <rect width="680" height="300" fill="#FAFAF8"/>
+  <text x="340" y="22" text-anchor="middle" font-size="12" fill="#5F5E5A">侧视 · 车头在左（天线净空示意）</text>
+
+  <!-- 地面 -->
+  <line x1="20" y1="255" x2="660" y2="255" stroke="#B9B7AE" stroke-width="2"/>
+  <text x="26" y="272" font-size="10" fill="#8A8880">桌面</text>
+
+  <!-- 车轮 -->
+  <circle cx="105" cy="225" r="30" fill="#3A3A38"/>
+  <circle cx="105" cy="225" r="12" fill="#B9B7AE"/>
+  <circle cx="545" cy="225" r="30" fill="#3A3A38"/>
+  <circle cx="545" cy="225" r="12" fill="#B9B7AE"/>
+
+  <!-- 底层亚克力 -->
+  <rect x="70" y="196" width="510" height="10" rx="3" fill="#CFE8F7" stroke="#5A9BC4"/>
+  <text x="640" y="205" font-size="9" fill="#3C7EA8">底层板</text>
+
+  <!-- 电池 -->
+  <rect x="400" y="166" width="120" height="28" rx="4" fill="#E8E4F5" stroke="#6B5CA8"/>
+  <text x="460" y="185" text-anchor="middle" font-size="9" fill="#4A3F80">电池盒（尾部配重）</text>
+
+  <!-- ZX-052 -->
+  <rect x="300" y="168" width="86" height="26" rx="4" fill="#DCEBFA" stroke="#3F7FBF"/>
+  <text x="343" y="185" text-anchor="middle" font-size="9" fill="#2C5F91">ZX-052 数显朝上</text>
+
+  <!-- 尼龙柱 下层→中层 -->
+  <rect x="150" y="150" width="8" height="46" fill="#E8E6DC" stroke="#B9B7AE"/>
+  <rect x="500" y="150" width="8" height="46" fill="#E8E6DC" stroke="#B9B7AE"/>
+  <text x="112" y="176" font-size="8.5" fill="#7C7A72">M3 尼龙柱 25mm</text>
+
+  <!-- 中层亚克力 -->
+  <rect x="70" y="142" width="510" height="8" rx="3" fill="#CFE8F7" stroke="#5A9BC4"/>
+  <text x="640" y="150" font-size="9" fill="#3C7EA8">中层板</text>
+
+  <!-- ESP32 板 -->
+  <rect x="180" y="112" width="200" height="30" rx="3" fill="#2E3338"/>
+  <text x="280" y="132" text-anchor="middle" font-size="9" fill="#FFFFFF">ESP32-S3 普中板（天线在左端）</text>
+  <!-- 天线 -->
+  <rect x="176" y="114" width="16" height="26" rx="2" fill="#F5C26B" stroke="#C08A2E" stroke-dasharray="2 2"/>
+  <text x="184" y="106" text-anchor="middle" font-size="8" fill="#8A5B10">天线</text>
+
+  <!-- 天线净空箭头 -->
+  <path d="M30 126 L168 126" stroke="#0F6E56" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0F6E56"/></marker></defs>
+  <text x="34" y="118" font-size="9" fill="#0F6E56">车头方向 · 前方 30mm 无金属无覆铜</text>
+
+  <!-- 上层洞洞板（带缺口） -->
+  <rect x="150" y="74" width="14" height="26" fill="#E8E6DC" stroke="#B9B7AE"/>
+  <rect x="470" y="74" width="14" height="26" fill="#E8E6DC" stroke="#B9B7AE"/>
+  <rect x="160" y="66" width="330" height="9" rx="2" fill="#F7E8C8" stroke="#C08A2E"/>
+  <!-- 缺口 -->
+  <rect x="150" y="66" width="34" height="9" fill="#FAFAF8" stroke="#C08A2E" stroke-dasharray="3 2"/>
+  <text x="340" y="60" text-anchor="middle" font-size="9" fill="#8A5B10">顶层洞洞板（后 2/3，前部缺口避天线）</text>
+  <text x="167" y="94" text-anchor="middle" font-size="8" fill="#B5473E">缺口</text>
+
+  <!-- 高度标注 -->
+  <line x1="600" y1="196" x2="600" y2="142" stroke="#8A8880" stroke-width="1"/>
+  <text x="606" y="172" font-size="8.5" fill="#5F5E5A">25mm</text>
+  <line x1="620" y1="142" x2="620" y2="66" stroke="#8A8880" stroke-width="1"/>
+  <text x="626" y="108" font-size="8.5" fill="#5F5E5A">20mm</text>
+</svg>
+<p class="meta">三层总高 ≈ 55mm。顶层只做“接线枢纽 + 传感器排针”，不放重件；电池始终留在底层尾部，重心不下移不罢休。</p>
+
+<h2>二、俯视布局（三层叠加）</h2>
+<svg viewBox="0 0 680 560" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+  <rect width="680" height="560" fill="#FAFAF8"/>
+  <text x="200" y="26" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C2C2A">▲ 车头</text>
+
+  <!-- 车体 -->
+  <rect x="90" y="34" width="220" height="500" rx="88" fill="#FFFFFF" stroke="#3A3A38" stroke-width="2"/>
+  <!-- 车轮 -->
+  <rect x="56" y="100" width="28" height="92" rx="10" fill="#3A3A38"/>
+  <rect x="316" y="100" width="28" height="92" rx="10" fill="#3A3A38"/>
+  <rect x="56" y="360" width="28" height="92" rx="10" fill="#3A3A38"/>
+  <rect x="316" y="360" width="28" height="92" rx="10" fill="#3A3A38"/>
+  <line x1="70" y1="140" x2="70" y2="410" stroke="#B9B7AE" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="330" y1="140" x2="330" y2="410" stroke="#B9B7AE" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="70" y="476" text-anchor="middle" font-size="8" fill="#8A8880">左轮迹线</text>
+  <text x="330" y="476" text-anchor="middle" font-size="8" fill="#8A8880">右轮迹线</text>
+
+  <!-- 超声波 -->
+  <rect x="168" y="52" width="64" height="24" rx="4" fill="#DCEBFA" stroke="#3F7FBF"/>
+  <text x="200" y="68" text-anchor="middle" font-size="9" fill="#2C5F91">超声波 居中抬高</text>
+  <!-- 红外前两角（蓝 3.3V） -->
+  <rect x="112" y="84" width="42" height="20" rx="3" fill="#DCEBFA" stroke="#185FA5" transform="rotate(14 133 94)"/>
+  <text x="133" y="98" text-anchor="middle" font-size="7.5" fill="#0C447C">红外L 3.3V</text>
+  <rect x="246" y="84" width="42" height="20" rx="3" fill="#DCEBFA" stroke="#185FA5" transform="rotate(-14 267 94)"/>
+  <text x="267" y="98" text-anchor="middle" font-size="7.5" fill="#0C447C">红外R 3.3V</text>
+
+  <!-- 顶层洞洞板 -->
+  <rect x="118" y="176" width="164" height="188" rx="4" fill="#FBF3E2" stroke="#C08A2E" stroke-width="1.5"/>
+  <rect x="158" y="176" width="84" height="24" fill="#FAFAF8" stroke="#C08A2E" stroke-dasharray="3 2"/>
+  <text x="200" y="192" text-anchor="middle" font-size="7.5" fill="#B5473E">天线缺口</text>
+  <text x="200" y="170" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#8A5B10">顶层洞洞板（后2/3）</text>
+
+  <!-- ESP32（中层） -->
+  <rect x="140" y="204" width="120" height="52" rx="3" fill="#2E3338"/>
+  <text x="200" y="226" text-anchor="middle" font-size="9" fill="#FFFFFF">ESP32-S3</text>
+  <text x="200" y="240" text-anchor="middle" font-size="7.5" fill="#F5C26B">TF卡/Camera端→车头</text>
+  <!-- MPU -->
+  <rect x="178" y="266" width="44" height="24" rx="3" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="200" y="282" text-anchor="middle" font-size="8" fill="#085041">MPU6050</text>
+  <!-- 导轨提示 -->
+  <text x="200" y="306" text-anchor="middle" font-size="7.5" fill="#8A5B10">板下：GND / 5V / 3.3V 三轨 + 分压电阻</text>
+
+  <!-- TCRT 四角 -->
+  <circle cx="120" cy="204" r="9" fill="#FDEFE0" stroke="#BA7517" stroke-width="1.5"/>
+  <circle cx="280" cy="204" r="9" fill="#FDEFE0" stroke="#BA7517" stroke-width="1.5"/>
+  <circle cx="120" cy="386" r="9" fill="#FDEFE0" stroke="#BA7517" stroke-width="1.5"/>
+  <circle cx="280" cy="386" r="9" fill="#FDEFE0" stroke="#BA7517" stroke-width="1.5"/>
+  <text x="120" y="195" text-anchor="middle" font-size="7" fill="#8A5B10">T1</text>
+  <text x="280" y="195" text-anchor="middle" font-size="7" fill="#8A5B10">T2</text>
+  <text x="120" y="403" text-anchor="middle" font-size="7" fill="#8A5B10">T3</text>
+  <text x="280" y="403" text-anchor="middle" font-size="7" fill="#8A5B10">T4</text>
+
+  <!-- 红外后两角（黑 5V） -->
+  <rect x="112" y="418" width="42" height="20" rx="3" fill="#E8E8E6" stroke="#3A3A38" transform="rotate(-14 133 428)"/>
+  <text x="133" y="432" text-anchor="middle" font-size="7.5" fill="#2C2C2A">红外B1 5V</text>
+  <rect x="246" y="418" width="42" height="20" rx="3" fill="#E8E8E6" stroke="#3A3A38" transform="rotate(14 267 428)"/>
+  <text x="267" y="432" text-anchor="middle" font-size="7.5" fill="#2C2C2A">红外B2 5V</text>
+
+  <!-- 电源区 -->
+  <rect x="132" y="452" width="146" height="60" rx="5" fill="#EDE7F6" stroke="#5B4B9E" stroke-width="1.5"/>
+  <text x="205" y="468" text-anchor="middle" font-size="9" font-weight="bold" fill="#41348A">底层尾部电源区</text>
+  <text x="205" y="481" text-anchor="middle" font-size="7.5" fill="#41348A">电池盒(胶+扎带)｜圆开关｜SS34</text>
+  <text x="205" y="493" text-anchor="middle" font-size="7.5" fill="#41348A">ZX-052(数显朝上)｜GND 单点汇</text>
+  <text x="205" y="505" text-anchor="middle" font-size="7" fill="#5B4B9E">VM 20AWG 直飞两翼，不走轨</text>
+
+  <!-- WS2812 待装 -->
+  <rect x="170" y="516" width="62" height="16" rx="3" fill="#FBEAF0" stroke="#B5473E" stroke-dasharray="3 2"/>
+  <text x="201" y="528" text-anchor="middle" font-size="7.5" fill="#8F2E22">WS2812 待装</text>
+
+  <!-- ===== 右侧：落位表 ===== -->
+  <rect x="368" y="40" width="296" height="500" rx="8" fill="#FFFFFF" stroke="#D3D1C7"/>
+  <text x="516" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C2C2A">落位与固定方式</text>
+
+  <text x="382" y="86" font-size="9" font-weight="bold" fill="#B5473E">① 顶层洞洞板（接线枢纽）</text>
+  <text x="382" y="100" font-size="8" fill="#5F5E5A">只覆盖后 2/3；前部留 ≥30mm 缺口给天线</text>
+  <text x="382" y="112" font-size="8" fill="#5F5E5A">焊：三轨 + 传感器排针 + 分压电阻 + 330Ω</text>
+
+  <text x="382" y="136" font-size="9" font-weight="bold" fill="#B5473E">② ESP32（中层，尼龙柱架空）</text>
+  <text x="382" y="150" font-size="8" fill="#5F5E5A">TF卡/Camera 端朝车头（天线端）</text>
+  <text x="382" y="162" font-size="8" fill="#5F5E5A">板载：蜂鸣器 BZ1 复用、J3 四针试作 I2C、</text>
+  <text x="382" y="174" font-size="8" fill="#5F5E5A">继电器不接 IN 即闲置、摄像头/TF 不用</text>
+
+  <text x="382" y="198" font-size="9" font-weight="bold" fill="#B5473E">③ TB6612 ×2（底层两翼）</text>
+  <text x="382" y="212" font-size="8" fill="#5F5E5A">泡棉双面胶平贴，排针统一朝上/朝侧面</text>
+  <text x="382" y="224" font-size="8" fill="#5F5E5A">背面焊点靠泡棉胶绝缘；不再立插排针</text>
+  <text x="382" y="236" font-size="8" fill="#5F5E5A">电机线 ≤60mm，杜邦根部贴胶带卸应力</text>
+
+  <text x="382" y="260" font-size="9" font-weight="bold" fill="#B5473E">④ MPU6050（车体中心）</text>
+  <text x="382" y="274" font-size="8" fill="#5F5E5A">水平泡棉胶，丝印方向对齐车头</text>
+  <text x="382" y="286" font-size="8" fill="#5F5E5A">距 TB6612 ≥30mm、距 ZX-052 ≥40mm</text>
+
+  <text x="382" y="310" font-size="9" font-weight="bold" fill="#B5473E">⑤ TCRT ×4（底层板底面）</text>
+  <text x="382" y="324" font-size="8" fill="#5F5E5A">装四轮迹线：前轴前 20~25mm、后轴后 20~25mm</text>
+  <text x="382" y="336" font-size="8" fill="#5F5E5A">离地 6~10mm，四点高差 ≤0.5mm</text>
+  <text x="382" y="348" font-size="8" fill="#5F5E5A">GPIO：T1=39 T2=40 T3=41 T4=42</text>
+
+  <text x="382" y="372" font-size="9" font-weight="bold" fill="#B5473E">⑥ 红外避障 ×4（车头/车尾两角）</text>
+  <text x="382" y="386" font-size="8" fill="#5F5E5A">蓝（3.3V）×2 前置 → GPIO1 / GPIO10 直连</text>
+  <text x="382" y="398" font-size="8" fill="#5F5E5A">黑（5V）×2 后置 → GPIO3 / GPIO2（10k+15k）</text>
+  <text x="382" y="410" font-size="8" fill="#5F5E5A">偏航外偏 10~15°，黏胶可调后固</text>
+
+  <text x="382" y="434" font-size="9" font-weight="bold" fill="#B5473E">⑦ OLED（顶层前左，柱高 12mm）</text>
+  <text x="382" y="448" font-size="8" fill="#5F5E5A">面朝上朝操作者；I2C 并到共用 4P</text>
+
+  <text x="382" y="472" font-size="9" font-weight="bold" fill="#B5473E">⑧ 电源区（底层尾部）</text>
+  <text x="382" y="486" font-size="8" fill="#5F5E5A">电池：泡棉胶 + 2 条扎带交叉；充电口朝外</text>
+  <text x="382" y="498" font-size="8" fill="#5F5E5A">SS34 白环朝负载；GND 单点汇于电池负极</text>
+  <text x="382" y="510" font-size="8" fill="#5F5E5A">ZX-052 螺栓端子靠边，输出线最短路</text>
+
+  <text x="382" y="532" font-size="8.5" fill="#B5473E">⑨ WS2812 ×2 套（4 位/套）到货后装车尾</text>
+</svg>
+
+<h2>三、顶层洞洞板裁剪图</h2>
+<svg viewBox="0 0 680 360" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+  <rect width="680" height="360" fill="#FAFAF8"/>
+  <text x="340" y="24" text-anchor="middle" font-size="12" fill="#5F5E5A">洞洞板裁剪（建议 10 × 8 cm，≈ 39 × 31 孔）· 缺口在车头侧</text>
+
+  <!-- 板外框 -->
+  <rect x="120" y="48" width="300" height="240" rx="4" fill="#FBF3E2" stroke="#C08A2E" stroke-width="1.5"/>
+  <!-- 缺口（前部一段） -->
+  <rect x="120" y="48" width="300" height="70" fill="#FAFAF8" stroke="#C08A2E" stroke-dasharray="4 3"/>
+  <text x="270" y="88" text-anchor="middle" font-size="10" fill="#B5473E">缺口区：不裁板 / 裁掉后不覆铜（天线净空）</text>
+  <text x="270" y="106" text-anchor="middle" font-size="9" fill="#8A5B10">宽度 ≈ 全宽，深度 ≥ 30mm（12 孔）</text>
+
+  <!-- 孔格示意 -->
+  <g stroke="#D9C79A" stroke-width="0.6">
+    <line x1="132" y1="130" x2="408" y2="130"/><line x1="132" y1="150" x2="408" y2="150"/>
+    <line x1="132" y1="170" x2="408" y2="170"/><line x1="132" y1="190" x2="408" y2="190"/>
+    <line x1="132" y1="210" x2="408" y2="210"/><line x1="132" y1="230" x2="408" y2="230"/>
+    <line x1="132" y1="250" x2="408" y2="250"/><line x1="132" y1="270" x2="408" y2="270"/>
+  </g>
+  <!-- 三条轨 -->
+  <line x1="140" y1="140" x2="400" y2="140" stroke="#B5473E" stroke-width="2.5"/>
+  <text x="412" y="143" font-size="9" fill="#B5473E">GND 轨（裸线逐脚焊死）</text>
+  <line x1="140" y1="160" x2="400" y2="160" stroke="#185FA5" stroke-width="2.5"/>
+  <text x="412" y="163" font-size="9" fill="#185FA5">5V 轨</text>
+  <line x1="140" y1="180" x2="400" y2="180" stroke="#0F6E56" stroke-width="2.5"/>
+  <text x="412" y="183" font-size="9" fill="#0F6E56">3.3V 轨</text>
+
+  <!-- 元件区 -->
+  <rect x="138" y="200" width="80" height="30" rx="3" fill="#FFFFFF" stroke="#8A8880"/>
+  <text x="178" y="219" text-anchor="middle" font-size="8" fill="#2C2C2A">电源入口 4P</text>
+  <rect x="230" y="200" width="80" height="30" rx="3" fill="#FFFFFF" stroke="#8A8880"/>
+  <text x="270" y="214" text-anchor="middle" font-size="8" fill="#2C2C2A">传感器排针条</text>
+  <text x="270" y="225" text-anchor="middle" font-size="7" fill="#5F5E5A">超声/红外/TCRT/灯</text>
+  <rect x="138" y="242" width="80" height="34" rx="3" fill="#FFFFFF" stroke="#8A8880"/>
+  <text x="178" y="256" text-anchor="middle" font-size="8" fill="#2C2C2A">分压电阻 ×2 组</text>
+  <text x="178" y="268" text-anchor="middle" font-size="7" fill="#5F5E5A">10k串+15k对地</text>
+  <rect x="230" y="242" width="80" height="34" rx="3" fill="#FFFFFF" stroke="#8A8880"/>
+  <text x="270" y="256" text-anchor="middle" font-size="8" fill="#2C2C2A">WS2812 接口</text>
+  <text x="270" y="268" text-anchor="middle" font-size="7" fill="#5F5E5A">330Ω / 1N4148 / 1000µF</text>
+
+  <!-- 尺寸标注 -->
+  <line x1="120" y1="308" x2="420" y2="308" stroke="#8A8880" stroke-width="1"/>
+  <text x="270" y="322" text-anchor="middle" font-size="9" fill="#5F5E5A">≈ 100 mm（39 孔）</text>
+  <line x1="100" y1="48" x2="100" y2="288" stroke="#8A8880" stroke-width="1"/>
+  <text x="92" y="170" text-anchor="middle" font-size="9" fill="#5F5E5A" transform="rotate(-90 92 170)">≈ 80 mm（31 孔）</text>
+
+  <text x="470" y="200" font-size="10" font-weight="bold" fill="#2C2C2A">为什么开缺口</text>
+  <text x="470" y="220" font-size="9" fill="#5F5E5A">洞洞板铜箔压在天线上方，等于盖金属板，</text>
+  <text x="470" y="234" font-size="9" fill="#5F5E5A">ESP-NOW 距离会从 100m 掉到 20m 量级。</text>
+  <text x="470" y="252" font-size="9" fill="#5F5E5A">替代方案：整块板抬高 ≥30mm 且天线下方</text>
+  <text x="470" y="266" font-size="9" fill="#5F5E5A">不焊任何走线（不如缺口可靠）。</text>
+</svg>
+
+<h2>四、走线网表（V4 更新）</h2>
+<table>
+  <tr><th>网</th><th>从</th><th>到</th><th>方式</th><th>要点</th></tr>
+  <tr><td>GND 轨</td><td>电源入口 GND</td><td>顶层 GND 轨</td><td>裸线 φ0.8~1.0，逐脚焊死</td><td>三段通断自检；全车 GND 单点汇于电池负极</td></tr>
+  <tr><td>5V / 3.3V 轨</td><td>电源入口 / 板 3.3V</td><td>顶层两轨</td><td>裸线 φ0.5~0.6</td><td>两轨之间量一次，必须不通</td></tr>
+  <tr><td><b>VM 左 / 右</b></td><td>SS34 后分岔</td><td>两块 TB6612 VM</td><td><b>20AWG 飞线，不走轨</b></td><td>四轮堵转 2A+</td></tr>
+  <tr><td>电机控制 ×6</td><td>11/12/13、16/18/45</td><td>AIN1/2、PWMA、BIN1/2、PWMB</td><td>裸线，走板下</td><td>BIN2 留可切断跳线 + GPIO38 备胎</td></tr>
+  <tr><td>I2C ×2</td><td>14 / 15（或 J3 座）</td><td>OLED 4P + MPU 4P 并联</td><td>裸线</td><td>J3 针序需实测；预留 4.7k 上拉焊位</td></tr>
+  <tr><td>超声波 ×2</td><td>17 + ECHO（待定）</td><td>车头 4P</td><td>飞线</td><td>ECHO=18 则走 38 备胎</td></tr>
+  <tr><td>红外 3.3V ×2</td><td>1 / 10</td><td>前左、前右 3P</td><td>飞线</td><td>蓝模块，VCC 取 3.3V 轨，OUT 直连</td></tr>
+  <tr><td><b>红外 5V ×2</b></td><td><b>3 / 2</b></td><td>后左、后右 3P</td><td>飞线 + 分压</td><td>黑模块 VCC 取 5V 轨，OUT→10k→GPIO，中点为 15k 对地</td></tr>
+  <tr><td>TCRT ×4</td><td>39 / 40 / 41 / 42</td><td>底面四角 3P</td><td>飞线</td><td>3.3V 直连；A0 悬空</td></tr>
+  <tr><td>WS2812</td><td>48</td><td>尾部 3P（IN）</td><td>飞线 + 330Ω</td><td>4 位板 4 颗串联；第一块 OUT 可留作扩第二块</td></tr>
+  <tr><td>蜂鸣器</td><td>板载 BZ1</td><td>—</td><td>不接线</td><td>省掉外置蜂鸣器与 GPIO47</td></tr>
+</table>
+
+<h2>五、焊接 / 装配工单（V4）</h2>
+<table>
+  <tr><th>#</th><th>工序</th><th>自检</th></tr>
+  <tr><td>1</td><td>裁顶层洞洞板 10×8cm，<b>前部留 30mm 缺口</b>，锉边</td><td>放上去不遮天线区域</td></tr>
+  <tr><td>2</td><td>干摆：主板在中层定位（TF 端朝车头），顶层板在尼龙柱上试装</td><td>三层不打架、OLED 视线可达</td></tr>
+  <tr><td>3</td><td>焊三轨（GND 先，5V/3.3V 后），逐脚焊死</td><td>三段通断 + 轨间不通</td></tr>
+  <tr><td>4</td><td>焊传感器排针条、电源入口、分压 ×2 组、330Ω/1N4148/1000µF</td><td>阻值目检；分压中点对地 15k</td></tr>
+  <tr><td>5</td><td>焊信号网（电机 6 → I2C → 超声 → 红外 → TCRT → 灯），BIN2 跳线位一并做出</td><td>每网通断一次</td></tr>
+  <tr><td>6</td><td>底层：TB6612 泡棉胶平贴两翼、MPU6050 居中、ZX-052/开关/SS34 归位</td><td>MPU 距驱动 ≥30mm，水平</td></tr>
+  <tr><td>7</td><td>底面：TCRT ×4 装轮迹线，垫片调至 6~10mm，四点等高</td><td>卡尺/目测四点等高，通断验线</td></tr>
+  <tr><td>8</td><td>电源链（XH 转接→开关→SS34→ZX-052），VM 20AWG 直飞两翼</td><td>7.4 / 5.0 / 3.3V 三级 + 反接 0V</td></tr>
+  <tr><td>9</td><td>上电扫 I2C（02：0x3C+0x68）→ 测 ECHO 真脚 → 切 BIN2 跳线</td><td>扫描符合预期</td></tr>
+  <tr><td>10</td><td>逐模块复跑 TESTPLAN：T03 → T06 → T09/T10 → T12 → T14/T15</td><td>判据全过并记录</td></tr>
+</table>
+
+<h2>六、待实测 / 待到货</h2>
+<table>
+  <tr><th>项</th><th>用来定什么</th><th>状态</th></tr>
+  <tr><td>主板排针行列数与孔位</td><td>中层尼龙柱孔位、顶层板固定孔</td><td>待量</td></tr>
+  <tr><td>TB6612 丝印布局（两 GND 在哪侧）</td><td>泡棉胶贴向、线束出口</td><td>待量</td></tr>
+  <tr><td>J3 四针座的针序（是否 SDA/SCL/3.3V/GND）</td><td>能否直接当 I2C 座用</td><td>待测（万用表通断 + 上电扫）</td></tr>
+  <tr><td>ECHO 真实引脚</td><td>BIN2 跳线切向 / GPIO38 备胎</td><td>待测</td></tr>
+  <tr><td>TCRT 四角坐标（相对轮轴）</td><td>支架打孔位置</td><td>装车时实测</td></tr>
+  <tr><td><b>WS2812 4 位模块 ×2 套</b></td><td>车尾警示灯（4 颗/套，可两块串联成 8 颗）</td><td><b>已下单未到货</b></td></tr>
+  <tr><td><b>SS34 直插 ×10</b></td><td>防反接（电源链最后一个件）</td><td><b>已下单/待到货</b></td></tr>
+</table>
+
+<p class="warn"><b>四条红线</b>：① VM 20AWG 不走轨；② 顶层板前部缺口 ≥30mm，天线前方禁铜禁金属；③ 5V 红外必过分压（10k 串 + 15k 对地），且 GPIO 用 <code>INPUT</code> 不用 <code>INPUT_PULLUP</code>；④ 每个焊点完成即通断自检，不留到通电再查。</p>
+</body>
+</html>

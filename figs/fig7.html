@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#fff}</style>
+</head><body>
+<svg width="1200" height="560" viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg">
+<style>text{font-family:"Microsoft YaHei","SimHei",sans-serif}</style>
+<rect width="1200" height="560" fill="#FFFFFF"/>
+<text x="600" y="46" text-anchor="middle" font-size="30" font-weight="bold" fill="#2C2C2A">图 7　5V 红外避障模块分压接入（后左 GPIO3 / 后右 GPIO2）</text>
+
+<!-- 红外模块 -->
+<rect x="110" y="170" width="230" height="150" rx="6" fill="#E8E8E6" stroke="#3A3A38" stroke-width="2"/>
+<text x="225" y="212" text-anchor="middle" font-size="20" font-weight="bold" fill="#2C2C2A">红外模块（5V 黑板）</text>
+<text x="225" y="244" text-anchor="middle" font-size="17" fill="#5F5E5A">LM393 比较器输出</text>
+<text x="225" y="272" text-anchor="middle" font-size="17" fill="#5F5E5A">OUT 高电平 = 5V</text>
+<circle cx="225" cy="320" r="5" fill="#3A3A38"/>
+<line x1="225" y1="320" x2="225" y2="360" stroke="#3A3A38" stroke-width="2.5"/>
+<text x="225" y="390" text-anchor="middle" font-size="18" fill="#2C2C2A">OUT</text>
+
+<!-- 10k 电阻 -->
+<polyline points="225,360 225,380 265,380" fill="none" stroke="#3A3A38" stroke-width="2.5"/>
+<line x1="265" y1="380" x2="330" y2="380" stroke="#3A3A38" stroke-width="2.5"/>
+<polyline points="330,380 340,362 360,398 380,362 400,398 420,362 440,398 450,380" fill="none" stroke="#3A3A38" stroke-width="2.5"/>
+<line x1="450" y1="380" x2="530" y2="380" stroke="#3A3A38" stroke-width="2.5"/>
+<text x="395" y="345" text-anchor="middle" font-size="18" fill="#B5473E">R1 = 10kΩ（串联）</text>
+
+<!-- 节点 -->
+<circle cx="530" cy="380" r="7" fill="#B5473E"/>
+<text x="548" y="342" font-size="18" font-weight="bold" fill="#B5473E">分压中点 ≈3.0V</text>
+<line x1="530" y1="380" x2="620" y2="380" stroke="#3A3A38" stroke-width="2.5"/>
+<polygon points="620,372 656,380 620,388" fill="#2E3338"/>
+<text x="700" y="388" font-size="20" font-weight="bold" fill="#2C2C2A">GPIO 3 / 2</text>
+<text x="700" y="418" font-size="16" fill="#5F5E5A">pinMode(INPUT)</text>
+
+<!-- 15k 对地 -->
+<line x1="530" y1="380" x2="530" y2="450" stroke="#3A3A38" stroke-width="2.5"/>
+<polyline points="530,450 512,460 548,480 512,500 548,520 530,530" fill="none" stroke="#3A3A38" stroke-width="2.5"/>
+<text x="560" y="500" font-size="18" fill="#0F6E56">R2 = 15kΩ（对地）</text>
+<line x1="530" y1="530" x2="530" y2="540" stroke="#3A3A38" stroke-width="2.5"/>
+<line x1="505" y1="540" x2="555" y2="540" stroke="#3A3A38" stroke-width="3"/>
+<line x1="515" y1="548" x2="545" y2="548" stroke="#3A3A38" stroke-width="2.5"/>
+<text x="490" y="552" text-anchor="end" font-size="16" fill="#5F5E5A">GND</text>
+
+<!-- VCC / GND 供电 -->
+<rect x="110" y="90" width="230" height="56" rx="6" fill="#DCEBFA" stroke="#185FA5" stroke-width="2"/>
+<text x="225" y="126" text-anchor="middle" font-size="19" fill="#0C447C">模块 VCC ← 5V 轨</text>
+<line x1="225" y1="146" x2="225" y2="170" stroke="#185FA5" stroke-width="2.5"/>
+
+<!-- 右侧说明 -->
+<text x="860" y="140" font-size="23" font-weight="bold" fill="#2C2C2A">为什么必须分压</text>
+<text x="860" y="180" font-size="20" fill="#5F5E5A">模块 OUT 高电平 5V，</text>
+<text x="860" y="210" font-size="20" fill="#5F5E5A">GPIO 耐压 3.3V，</text>
+<text x="860" y="240" font-size="20" fill="#5F5E5A">直连会损伤引脚。</text>
+<text x="860" y="296" font-size="23" font-weight="bold" fill="#2C2C2A">分压比</text>
+<text x="860" y="336" font-size="20" fill="#5F5E5A">5 × 15k ÷ 25k = 3.0V</text>
+<text x="860" y="392" font-size="23" font-weight="bold" fill="#2C2C2A">三条红线</text>
+<text x="860" y="432" font-size="20" fill="#5F5E5A">· GPIO 用 INPUT</text>
+<text x="860" y="462" font-size="20" fill="#5F5E5A">（禁用 INPUT_PULLUP）</text>
+<text x="860" y="492" font-size="20" fill="#5F5E5A">· 分压焊在插座旁</text>
+<text x="860" y="522" font-size="20" fill="#5F5E5A">· 中点对地应为 15k</text>
+</svg>
+</body></html>

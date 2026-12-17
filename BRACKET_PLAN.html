@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>车身支架设计草案 · V1</title>
+<style>
+  :root{
+    --bg:#FAFAF8; --card:#FFFFFF; --ink:#2C2C2A; --ink2:#5F5E5A; --ink3:#8A8880;
+    --line:#D3D1C7; --red:#B5473E; --blue:#185FA5; --orange:#BA7517; --green:#0F6E56; --purple:#5B4B9E;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 24px 64px;background:var(--bg);color:var(--ink);
+       font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}
+  .wrap{max-width:900px;margin:0 auto}
+  header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:28px}
+  .kicker{font-size:12px;letter-spacing:.16em;color:var(--ink3);text-transform:uppercase;margin-bottom:8px}
+  h1{font-size:27px;margin:0 0 10px;letter-spacing:-.01em}
+  .meta{font-size:13px;color:var(--ink2)}
+  h2{font-size:19px;margin:38px 0 14px;padding-left:11px;border-left:4px solid var(--red)}
+  h3{font-size:16px;margin:24px 0 8px}
+  p{margin:10px 0}
+  .lead{background:#FFF9F0;border:1px solid #E8D3B0;border-radius:8px;padding:14px 18px;font-size:14px;color:#6B4A18}
+  .lead b{color:#8A5B10}
+  .fig{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:18px 0}
+  .cap{font-size:12.5px;color:var(--ink3);text-align:center;padding:6px 0 2px}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#F1F0EA;font-weight:600;font-size:13px}
+  td.c{text-align:center}
+  code{background:#F1F0EA;padding:1px 5px;border-radius:3px;font-size:13px;font-family:ui-monospace,Consolas,monospace}
+  .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11.5px;line-height:1.6}
+  .tA{background:#FDEFE0;color:#8A5B10} .tB{background:#DCEBFA;color:#2C5F91} .tC{background:#E1F5EE;color:#085041}
+  ul,ol{padding-left:22px} li{margin:6px 0}
+  .warn{border-left:3px solid var(--red);background:#FDF3F2;padding:10px 16px;margin:14px 0;font-size:14px;border-radius:0 6px 6px 0}
+  .blank{display:inline-block;min-width:52px;border-bottom:1px solid var(--ink3)}
+  footer{margin-top:46px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">智能小车 · 车身结构</div>
+  <h1>支架设计与初步安装方法</h1>
+  <div class="meta">V2 · 2026-11-18（增补钣金方案）· 配合 <code>PCB_LAYOUT.html V4</code> 与 <code>README 6.5</code> 使用</div>
+</header>
+
+<div class="lead">
+<b>这份文档只回答三个问题：</b>① 支架要满足什么（约束从哪来）② 用什么材料、怎么做出可调结构（今天就能动手）③ 装完怎么标定、怎么锁定（保证三天后还准）。<br>
+<b>核心洞察：</b>六个支架看起来各不相同，其实只用一个机构——<b>板 + 长圆孔 + M3 螺丝</b>——就能同时解决平移、偏航、高度三个自由度。
+</div>
+
+<h2>一、一套机构解决六个支架</h2>
+
+<p>新手做支架最容易犯的错，是把每个传感器当成一个新课题，各做一个形状。结果做出来六个互不通用、且全都不可调的件。实际上所有支架要解决的只有一件事：<b>把模块固定在某个高度、某个角度上，并且允许装车后再微调</b>。</p>
+
+<p>而“固定 + 可调 + 可锁定”这三件事，用<strong>一块板开一条长圆孔、穿一颗 M3 螺丝</strong>就能全部满足：螺丝不拧死，板能沿孔滑；拧死了，板就不动。再加一颗螺丝做轴，板还能转。</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 212" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+  <rect width="680" height="212" fill="#FAFAF8"/>
+
+  <!-- 面板1：平移 -->
+  <rect x="8" y="8" width="216" height="196" rx="6" fill="#FFFFFF" stroke="#D3D1C7"/>
+  <text x="116" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#2C2C2A">① 平移 · 长圆孔</text>
+  <rect x="58" y="56" width="120" height="76" rx="3" fill="#F5F4EF" stroke="#8A8880"/>
+  <rect x="74" y="90" width="88" height="9" rx="4.5" fill="#FAFAF8" stroke="#5F5E5A"/>
+  <circle cx="118" cy="94.5" r="7.5" fill="#B9B7AE" stroke="#2C2C2A" stroke-width="1.2"/>
+  <line x1="114" y1="94.5" x2="122" y2="94.5" stroke="#2C2C2A" stroke-width="1.2"/>
+  <line x1="118" y1="90.5" x2="118" y2="98.5" stroke="#2C2C2A" stroke-width="1.2"/>
+  <line x1="60" y1="140" x2="176" y2="140" stroke="#B5473E" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text x="118" y="134" text-anchor="middle" font-size="9.5" fill="#B5473E">行程 12~15mm</text>
+  <text x="116" y="164" text-anchor="middle" font-size="10.5" fill="#5F5E5A">板沿孔滑动 → 定前后/左右位置</text>
+  <text x="116" y="182" text-anchor="middle" font-size="10.5" fill="#5F5E5A">螺丝拧紧 = 锁定（塑料板靠压紧摩擦力）</text>
+
+  <!-- 面板2：偏航 -->
+  <rect x="232" y="8" width="216" height="196" rx="6" fill="#FFFFFF" stroke="#D3D1C7"/>
+  <text x="340" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#2C2C2A">② 偏航 · 单螺丝做轴</text>
+  <g transform="rotate(16 296 108)">
+    <rect x="262" y="70" width="120" height="76" rx="3" fill="#F5F4EF" stroke="#8A8880"/>
+    <rect x="278" y="104" width="88" height="9" rx="4.5" fill="#FAFAF8" stroke="#5F5E5A"/>
+  </g>
+  <circle cx="296" cy="108" r="7.5" fill="#B9B7AE" stroke="#2C2C2A" stroke-width="1.2"/>
+  <line x1="292" y1="108" x2="300" y2="108" stroke="#2C2C2A" stroke-width="1.2"/>
+  <line x1="296" y1="104" x2="296" y2="112" stroke="#2C2C2A" stroke-width="1.2"/>
+  <path d="M 380 62 A 92 92 0 0 1 388 96" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#arb)"/>
+  <text x="410" y="88" text-anchor="middle" font-size="9.5" fill="#185FA5">±15°</text>
+  <text x="340" y="164" text-anchor="middle" font-size="10.5" fill="#5F5E5A">绕一颗螺丝转动 → 定偏航角</text>
+  <text x="340" y="182" text-anchor="middle" font-size="10.5" fill="#5F5E5A">红外外偏 10~15° 就靠这个调</text>
+
+  <!-- 面板3：俯仰（侧视） -->
+  <rect x="456" y="8" width="216" height="196" rx="6" fill="#FFFFFF" stroke="#D3D1C7"/>
+  <text x="564" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#2C2C2A">③ 俯仰 · 铰接 + 弧形槽</text>
+  <line x1="472" y1="168" x2="660" y2="168" stroke="#8A8880" stroke-width="2.5"/>
+  <text x="566" y="186" text-anchor="middle" font-size="9" fill="#8A8880">底盘面（水平基准）</text>
+  <!-- 竖直状态 -->
+  <rect x="527" y="72" width="9" height="96" rx="2" fill="#F5F4EF" stroke="#8A8880"/>
+  <!-- 倾斜状态 -->
+  <g transform="rotate(11 531 168)">
+    <rect x="527" y="72" width="9" height="96" rx="2" fill="none" stroke="#B5473E" stroke-width="1.2" stroke-dasharray="4 3"/>
+  </g>
+  <!-- 弧形槽 -->
+  <path d="M 545 108 A 62 62 0 0 1 570 155" fill="none" stroke="#5B4B9E" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+  <circle cx="552" cy="122" r="4.5" fill="#5B4B9E"/>
+  <text x="592" y="118" font-size="9" fill="#5B4B9E">弧形槽 + 锁紧螺丝</text>
+  <!-- 铰接轴 -->
+  <circle cx="531" cy="168" r="5" fill="#2C2C2A"/>
+  <text x="500" y="196" text-anchor="middle" font-size="9" fill="#2C2C2A">铰接轴</text>
+  <path d="M 512 96 A 58 58 0 0 1 512 148" fill="none" stroke="#B5473E" stroke-width="1.3" marker-end="url(#ar)"/>
+  <text x="626" y="150" font-size="9.5" fill="#B5473E">±8°</text>
+
+  <defs>
+    <marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#B5473E"/></marker>
+    <marker id="arb" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#185FA5"/></marker>
+  </defs>
+</svg>
+<div class="cap">图 1 · 三种调节机构：同一个「板 + 螺丝」原理，换个开孔方式就换一种自由度</div>
+</div>
+
+<p><b>实际只需要做两种零件：</b></p>
+<ul>
+  <li><b>平贴角件</b>（面板①②）：一块 L 形板，底板开长圆孔。用于红外、WS2812、OLED——它们只需要“位置 + 偏航”</li>
+  <li><b>铰接立板</b>（面板③）：竖板 + 底部铰接螺丝 + 弧形槽。只用于超声波——它是唯一对俯仰角敏感的（角度差 2°，20cm 处光锥中心偏 7mm）</li>
+</ul>
+
+<h2>二、支架要解决的本质是“高度”</h2>
+
+<p>看侧视图就清楚了：六个传感器分布在从 <b>6mm 到 90mm</b> 的不同高度上，而底盘只有一层。支架的全部工作，就是<b>把每个模块托到它该在的高度</b>，并在那个高度上保持水平或特定角度。</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 400" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+  <rect width="680" height="400" fill="#FAFAF8"/>
+
+  <!-- 地面 -->
+  <line x1="40" y1="350" x2="600" y2="350" stroke="#2C2C2A" stroke-width="2.5"/>
+  <g stroke="#B9B7AE" stroke-width="1">
+    <line x1="52" y1="350" x2="42" y2="360"/><line x1="82" y1="350" x2="72" y2="360"/>
+    <line x1="112" y1="350" x2="102" y2="360"/><line x1="142" y1="350" x2="132" y2="360"/>
+    <line x1="172" y1="350" x2="162" y2="360"/><line x1="202" y1="350" x2="192" y2="360"/>
+    <line x1="232" y1="350" x2="222" y2="360"/><line x1="262" y1="350" x2="252" y2="360"/>
+    <line x1="292" y1="350" x2="282" y2="360"/><line x1="322" y1="350" x2="312" y2="360"/>
+    <line x1="352" y1="350" x2="342" y2="360"/><line x1="382" y1="350" x2="372" y2="360"/>
+    <line x1="412" y1="350" x2="402" y2="360"/><line x1="442" y1="350" x2="432" y2="360"/>
+    <line x1="472" y1="350" x2="462" y2="360"/><line x1="502" y1="350" x2="492" y2="360"/>
+    <line x1="532" y1="350" x2="522" y2="360"/><line x1="562" y1="350" x2="552" y2="360"/>
+    <line x1="592" y1="350" x2="582" y2="360"/>
+  </g>
+  <text x="600" y="372" text-anchor="end" font-size="10" fill="#8A8880">地面</text>
+
+  <!-- 轮子（1mm = 2px，轮径 65mm） -->
+  <circle cx="200" cy="285" r="65" fill="#3A3A38" opacity="0.85"/>
+  <circle cx="200" cy="285" r="22" fill="#FAFAF8" opacity="0.35"/>
+  <circle cx="430" cy="285" r="65" fill="#3A3A38" opacity="0.85"/>
+  <circle cx="430" cy="285" r="22" fill="#FAFAF8" opacity="0.35"/>
+
+  <!-- 底层底盘（离地 28mm） -->
+  <rect x="150" y="284" width="330" height="10" rx="2" fill="#E8E8E6" stroke="#5F5E5A"/>
+  <!-- 中层（+25mm 柱） -->
+  <rect x="175" y="226" width="280" height="8" rx="2" fill="#DCEBFA" stroke="#2C5F91"/>
+  <line x1="185" y1="234" x2="185" y2="284" stroke="#B9B7AE" stroke-width="3"/>
+  <line x1="445" y1="234" x2="445" y2="284" stroke="#B9B7AE" stroke-width="3"/>
+  <!-- 顶层（+20mm） -->
+  <rect x="195" y="186" width="240" height="7" rx="2" fill="#FBF3E2" stroke="#C08A2E"/>
+  <line x1="205" y1="193" x2="205" y2="226" stroke="#B9B7AE" stroke-width="3"/>
+  <line x1="425" y1="193" x2="425" y2="226" stroke="#B9B7AE" stroke-width="3"/>
+
+  <!-- 超声波：换能器中心离地 87.5mm -->
+  <rect x="452" y="160" width="26" height="32" rx="3" fill="#DCEBFA" stroke="#3F7FBF" stroke-width="1.5"/>
+  <circle cx="459" cy="172" r="5" fill="#FFFFFF" stroke="#3F7FBF"/>
+  <circle cx="471" cy="172" r="5" fill="#FFFFFF" stroke="#3F7FBF"/>
+  <rect x="478" y="182" width="14" height="6" fill="#B9B7AE" stroke="#8A8880"/>
+  <!-- 竖立柱 -->
+  <rect x="484" y="188" width="5" height="96" fill="#B9B7AE" stroke="#8A8880"/>
+
+  <!-- 前红外：离地 35mm -->
+  <rect x="470" y="270" width="18" height="12" rx="2" fill="#FDEFE0" stroke="#BA7517" stroke-width="1.5"/>
+  <text x="479" y="279" text-anchor="middle" font-size="7" fill="#8A5B10">IR</text>
+
+  <!-- TCRT：离地 8mm -->
+  <rect x="300" y="322" width="20" height="12" rx="2" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+  <text x="310" y="331" text-anchor="middle" font-size="7" fill="#085041">T</text>
+  <rect x="196" y="322" width="20" height="12" rx="2" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+  <text x="206" y="331" text-anchor="middle" font-size="7" fill="#085041">T</text>
+
+  <!-- WS2812：离地 50mm -->
+  <rect x="140" y="245" width="22" height="10" rx="2" fill="#FBEAF0" stroke="#B5473E" stroke-width="1.5"/>
+  <text x="151" y="253" text-anchor="middle" font-size="7" fill="#8F2E22">LED</text>
+
+  <!-- OLED -->
+  <rect x="250" y="168" width="30" height="18" rx="2" fill="#EDE7F6" stroke="#5B4B9E" stroke-width="1.5"/>
+  <text x="265" y="181" text-anchor="middle" font-size="7.5" fill="#41348A">OLED</text>
+
+  <!-- 层级标注 -->
+  <text x="340" y="182" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#8A5B10">顶层 洞洞板</text>
+  <text x="345" y="222" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2C5F91">中层 ESP32（天线端朝车头 →）</text>
+  <text x="250" y="302" text-anchor="middle" font-size="9.5" fill="#5F5E5A">底层 底盘</text>
+
+  <!-- 右侧高度标尺 -->
+  <line x1="560" y1="350" x2="560" y2="158" stroke="#B9B7AE" stroke-width="1" stroke-dasharray="3 3"/>
+  <g font-size="10">
+    <line x1="556" y1="175" x2="564" y2="175" stroke="#3F7FBF" stroke-width="2"/>
+    <text x="570" y="172" fill="#2C5F91">超声波 85~90mm</text>
+    <text x="570" y="185" fill="#8A8880" font-size="8.5">换能器中心离地</text>
+
+    <line x1="556" y1="276" x2="564" y2="276" stroke="#BA7517" stroke-width="2"/>
+    <text x="570" y="273" fill="#8A5B10">红外 30~45mm</text>
+    <text x="570" y="286" fill="#8A8880" font-size="8.5">避开地面反射</text>
+
+    <line x1="556" y1="293" x2="564" y2="293" stroke="#5F5E5A" stroke-width="2"/>
+    <text x="570" y="303" fill="#5F5E5A">底盘底面 ≈28mm</text>
+    <text x="570" y="316" fill="#B5473E" font-size="8.5">↑ 待实测，决定 TCRT 支架长度</text>
+
+    <line x1="556" y1="334" x2="564" y2="334" stroke="#0F6E56" stroke-width="2"/>
+    <text x="570" y="331" fill="#085041">TCRT 6~10mm</text>
+    <text x="570" y="344" fill="#8A8880" font-size="8.5">四只高差 ≤0.5mm</text>
+
+    <line x1="556" y1="250" x2="564" y2="250" stroke="#B5473E" stroke-width="2"/>
+    <text x="570" y="247" fill="#8F2E22">LED 40~60mm</text>
+  </g>
+
+  <!-- 车头方向 -->
+  <text x="520" y="140" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C2C2A">▲ 车头</text>
+  <text x="130" y="140" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C2C2A">车尾 ▼</text>
+</svg>
+<div class="cap">图 2 · 侧视高度层次（1mm = 2px 示意）：支架的唯一使命就是把模块托到这些高度线上</div>
+</div>
+
+<div class="warn">
+<b>⚠️ 图 2 里唯一必须先测的数：底盘底面离地高度。</b>它决定 TCRT 支架要往下伸多少——如果底盘离地只有 12mm，TCRT 直接贴板底（垫 3mm）就够；如果离地 30mm，就要做一段 20mm 的 L 形下伸臂。这个数不定，TCRT 支架无法开工，其余五个不受影响。
+</div>
+
+<h2>三、六个支架的施工卡（通用形态与判据）</h2>
+
+<p style="font-size:13.5px;color:#5F5E5A">下表给出每个部位的<b>姿态、高度、可调方式与验收判据</b>，这部分与材料无关。具体材料按第四节分配：车头三件用雪弗板（表中所写做法），车尾与车底八件用 0.5mm 铝板（见第四节展开图）。</p>
+
+<p>材料分三级，按你的实际条件选：<span class="tag tA">A 原型</span> 雪弗板/硬纸板 + 热熔胶（今天就能做，用于标定）　<span class="tag tB">B 定稿</span> 雪弗板/亚克力 + M3 螺丝长圆孔（推荐，够用一辈子）　<span class="tag tC">C 加强</span> 1mm 铝板折弯 或 3D 打印</p>
+
+<table>
+<tr><th style="width:12%">部位</th><th style="width:9%">姿态/高度</th><th style="width:29%">做法（B 级）</th><th style="width:22%">可调</th><th style="width:28%">锁定与判据</th></tr>
+
+<tr>
+  <td><b>超声波</b><br>车头正中</td>
+  <td class="c">水平<br>离地 85~90</td>
+  <td><b>两根 M3 尼龙柱当腿</b>（25+25mm 串接，或 50mm 单根），柱底拧在底盘前缘，柱顶各一颗 M3 螺丝穿过模块两端安装孔<br><span style="color:#8A8880">最简方案，刚性最好，天然水平</span></td>
+  <td>俯仰：前柱底加 0.3~0.5mm 垫片 = 下倾 0.5~1°<br>高度：换柱长</td>
+  <td>手机水平仪贴模块顶面，读数 ≤1°；<br>20/40/60cm 三点测距误差 &lt;1cm</td>
+</tr>
+
+<tr>
+  <td><b>红外前 ×2</b><br>车头左右角</td>
+  <td class="c">水平<br>外偏 10~15°<br>离地 30~45</td>
+  <td><b>L 形角件</b>（底板 45×35、立板 35×25，2mm 雪弗板）<br>底板开一条 φ3.2×12 长圆孔固定在底盘前缘；立板贴模块背面，双面胶 + 一根扎带</td>
+  <td>偏航：松螺丝转板 → 外偏角<br>横移：沿长圆孔滑</td>
+  <td>两只在车前 15~25cm 处光锥交叠；<br>拧死后手推不动 → 滴一滴热熔胶加强</td>
+</tr>
+
+<tr>
+  <td><b>红外后 ×2</b><br>车尾左右角</td>
+  <td class="c">同上镜像<br>离地 30~45</td>
+  <td>同前两路，方向镜像。<b>可与前两路共用同一块角件的做法</b>，只是安装位置在尾板</td>
+  <td>同上</td>
+  <td>同前；<br>5V 版（黑）务必确认分压电阻已焊在洞洞板上再接线</td>
+</tr>
+
+<tr>
+  <td><b>TCRT ×4</b><br>四轮迹线</td>
+  <td class="c">垂直朝下<br>离地 6~10</td>
+  <td><b>L 形下伸臂</b>：竖板 30×25 贴在底盘侧边（M3 螺丝 + 螺母），横板 25×20 向外伸出，模块朝下用双面胶 + 扎带绑在横板底面<br><span style="color:#8A8880">若模块自带 M3 孔，可改用尼龙柱直接吊装（更简）</span></td>
+  <td>高度：竖板开竖长圆孔 → 上下滑<br>前后：沿底盘边沿挪位</td>
+  <td>四只同时贴白纸 8mm 调电位器，临界高度差 ≤1mm；<br>整车放桌面四只全“有地面”，移出桌沿对应只翻转</td>
+</tr>
+
+<tr>
+  <td><b>OLED</b><br>顶层前左</td>
+  <td class="c">面朝上<br>朝操作者</td>
+  <td><b>4 根 M3×12 尼龙柱</b>，柱底拧在洞洞板上，柱顶一颗 M3 螺丝穿模块四角</td>
+  <td>无需可调</td>
+  <td>螺丝全上齐（四角受力均匀，防单角裂）；<br>屏面朝向车尾便于观察</td>
+</tr>
+
+<tr>
+  <td><b>WS2812 ×2</b><br>车尾横梁</td>
+  <td class="c">灯面朝后<br>离地 40~60</td>
+  <td><b>2mm 雪弗板小托板</b> 40×20，双面胶贴上模块，托板用一颗 M3 螺丝固定在尾板（单螺丝可转，方便调朝向后锁死）</td>
+  <td>朝向：绕单螺丝转</td>
+  <td>灯面正对车尾后方 ±15°；<br>两颗间距 ≤50mm，避免中间暗区</td>
+</tr>
+</table>
+
+<h2>四、钣金版实施方案（0.5mm 铝板 + M3 螺栓）</h2>
+
+<p>0.5mm 铝板可以做，而且比雪弗板结实、比 3D 打印快。但有两个前提：<b>每一件都必须折边</b>，<b>车头三件不能用铝</b>。</p>
+
+<div class="warn">
+<b>前提一：平板件没有刚性。</b>0.5mm 铝板折一道 90° 边，剖面从"一"字变成"L"形，抗弯刚度约提升 8~10 倍。不折边的平片，手指一按就弯，装上去跑起来会跟着电机一起抖，超声波读数会跳。<b>所以下面每件展开料都带折边，不是装饰，是结构。</b>
+</div>
+
+<div class="warn">
+<b>前提二：车头不能用金属。</b>ESP32 的 PCB 天线位于主板前端（TF 卡/Camera 那侧），超声波座正好立在它正前方 30~50mm。金属在这个距离上属于近场，不只是遮挡，还会把天线谐振频率拉偏，表现为通信距离从 100m 掉到 20m、或配对时断时续。<b>2.4G 穿 2mm 塑料几乎无衰减，但 0.5mm 铝就是一面镜子。</b>
+</div>
+
+<h3>材料分配</h3>
+<table>
+<tr><th style="width:16%">部位</th><th style="width:6%">件数</th><th style="width:26%">材料</th><th style="width:52%">理由</th></tr>
+<tr><td>超声波</td><td class="c">1</td><td><b>成品亚克力支架</b>（50×34，探头孔 φ16×2 孔距 26，φ3 固定孔，拍一件得 2 个）垫在两根 M3 尼龙柱上</td><td>一体成型免折弯，透明亚克力过天线净空关；<b>不配螺丝</b>，需自配 M3 尼龙螺栓螺母；柱长按换能器中心离地 87mm 反推 ≈ M3×70（或 50+25 串接）</td></tr>
+<tr><td>前红外 ×2</td><td class="c">2</td><td><b>塑料</b>：雪弗板 L 件 或 亚克力角件</td><td>位于车头 1/3 区，紧邻天线</td></tr>
+<tr><td>后红外 ×2</td><td class="c">2</td><td><b>铝 · 件 A</b>（50×35 一折）</td><td>车尾，无天线顾虑</td></tr>
+<tr><td>TCRT ×4</td><td class="c">4</td><td><b>铝 · 件 B</b>（20+[h−17]+20，两折成 Z）</td><td>车底，远离天线，且需要向下悬伸</td></tr>
+<tr><td>WS2812 ×2</td><td class="c">2</td><td><b>铝 · 件 D</b>（40×25 一折）或直接双面胶</td><td>车尾，灯很轻，托板只为定朝向</td></tr>
+<tr><td>OLED</td><td class="c">1</td><td>4 根 M3×12 尼龙柱</td><td>四角柱最省事，不需要折弯件</td></tr>
+</table>
+
+<p style="font-size:13.5px;color:#5F5E5A">即：<b>铝件 8 个</b>（后红外 2 + TCRT 4 + LED 2），<b>塑料件 2 个</b>（前红外 2）；超声波改用成品亚克力支架（非金属，同样过净空关），不再自制。如果坚持车头也用铝，装完必须跑一次 ESP-NOW 距离实测（TESTPLAN T14），超过 50m 才算通过。</p>
+
+<h3>展开图</h3>
+
+<div class="fig">
+<svg viewBox="0 0 680 400" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+  <rect width="680" height="400" fill="#FAFAF8"/>
+  <text x="340" y="24" text-anchor="middle" font-size="12" fill="#5F5E5A">0.5mm 铝板 · M3 螺栓 · 单位 mm（图形约为实物 3.5 倍）</text>
+
+  <rect x="20" y="38" width="220" height="336" rx="8" fill="#FFFFFF" stroke="#D3D1C7" stroke-width="1"/>
+  <text x="130" y="60" text-anchor="middle" font-size="12" font-weight="bold" fill="#2C2C2A">件 A · 红外托板 ×4</text>
+  <rect x="40" y="82" width="180" height="126" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+  <rect x="48" y="93" width="112" height="44" fill="none" stroke="#185FA5" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="104" y="112" text-anchor="middle" font-size="11" fill="#2C5F91">红外模块贴此面</text>
+  <text x="104" y="127" text-anchor="middle" font-size="11" fill="#8A8880">双面胶 + 扎带</text>
+  <rect x="62" y="144" width="44" height="12" rx="6" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1"/>
+  <text x="114" y="154" font-size="11" fill="#5F5E5A">φ3.2×12 长圆孔</text>
+  <line x1="40" y1="172" x2="220" y2="172" stroke="#B5473E" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="130" y="168" text-anchor="middle" font-size="11" fill="#B5473E">折线 · 向下折 90°</text>
+  <text x="130" y="194" text-anchor="middle" font-size="11" fill="#5F5E5A">折边 10（刚性来源）</text>
+  <text x="130" y="224" text-anchor="middle" font-size="12" font-weight="bold" fill="#2C2C2A">展开料 50 × 35</text>
+  <text x="130" y="246" text-anchor="middle" font-size="11" fill="#8A8880">孔中心距折线 15、距端 8</text>
+  <text x="130" y="274" text-anchor="middle" font-size="11" fill="#5F5E5A">长圆孔 = 偏航的旋转余量</text>
+  <text x="130" y="292" text-anchor="middle" font-size="11" fill="#5F5E5A">单颗 M3 半松即可转角度</text>
+  <text x="130" y="320" text-anchor="middle" font-size="11" fill="#B5473E">必须加 φ7 平垫（两侧）</text>
+  <text x="130" y="338" text-anchor="middle" font-size="11" fill="#B5473E">否则 0.5 板被压成锥形</text>
+
+  <rect x="248" y="38" width="220" height="336" rx="8" fill="#FFFFFF" stroke="#D3D1C7" stroke-width="1"/>
+  <text x="358" y="60" text-anchor="middle" font-size="12" font-weight="bold" fill="#2C2C2A">件 B · TCRT 下伸臂 ×4</text>
+  <rect x="268" y="92" width="190" height="67" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+  <line x1="335" y1="92" x2="335" y2="159" stroke="#B5473E" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <line x1="392" y1="92" x2="392" y2="159" stroke="#185FA5" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="335" y="84" text-anchor="middle" font-size="11" fill="#B5473E">上折</text>
+  <text x="392" y="84" text-anchor="middle" font-size="11" fill="#185FA5">下折</text>
+  <text x="301" y="122" text-anchor="middle" font-size="11" fill="#2C2C2A">固定臂</text>
+  <text x="301" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#2C2C2A">20</text>
+  <text x="363" y="122" text-anchor="middle" font-size="11" fill="#2C2C2A">竖臂</text>
+  <text x="363" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#2C2C2A">h−17</text>
+  <text x="425" y="122" text-anchor="middle" font-size="11" fill="#2C2C2A">托臂</text>
+  <text x="425" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#2C2C2A">20</text>
+  <rect x="352" y="99" width="12" height="5" rx="2.5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1"/>
+  <rect x="409" y="99" width="12" height="5" rx="2.5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1"/>
+  <text x="358" y="180" text-anchor="middle" font-size="11" fill="#5F5E5A">固定臂两端各一孔 φ3.2</text>
+  <text x="358" y="202" text-anchor="middle" font-size="12" font-weight="bold" fill="#2C2C2A">展开 = 20 + (h−17) + 20</text>
+  <text x="358" y="224" text-anchor="middle" font-size="11" fill="#8A8880">h = 底盘底面离地高度</text>
+  <text x="358" y="250" text-anchor="middle" font-size="11" fill="#5F5E5A">两折方向相反 → 成 Z 形</text>
+  <text x="358" y="268" text-anchor="middle" font-size="11" fill="#5F5E5A">先折一端，翻面再折另一端</text>
+  <text x="358" y="294" text-anchor="middle" font-size="11" fill="#B5473E">第二折之前必须先试摆：</text>
+  <text x="358" y="312" text-anchor="middle" font-size="11" fill="#B5473E">托臂朝外，不可朝内撞轮子</text>
+  <text x="358" y="340" text-anchor="middle" font-size="11" fill="#5F5E5A">四件竖臂等长（±0.5）</text>
+
+  <rect x="476" y="38" width="184" height="336" rx="8" fill="#FFFFFF" stroke="#D3D1C7" stroke-width="1"/>
+  <text x="568" y="60" text-anchor="middle" font-size="12" font-weight="bold" fill="#2C2C2A">折好后 · 侧视</text>
+  <rect x="490" y="114" width="150" height="7" fill="#E8E8E6" stroke="#5F5E5A" stroke-width="1"/>
+  <text x="565" y="108" text-anchor="middle" font-size="11" fill="#5F5E5A">底盘</text>
+  <rect x="498" y="121" width="66" height="4" fill="#8A8880"/>
+  <rect x="560" y="121" width="4" height="46" fill="#8A8880"/>
+  <rect x="560" y="163" width="66" height="4" fill="#8A8880"/>
+  <rect x="586" y="167" width="44" height="14" rx="2" fill="#9FE1CB" stroke="#0F6E56" stroke-width="1.2"/>
+  <text x="608" y="178" text-anchor="middle" font-size="11" fill="#085041">TCRT</text>
+  <line x1="486" y1="224" x2="646" y2="224" stroke="#2C2C2A" stroke-width="2"/>
+  <line x1="568" y1="181" x2="568" y2="224" stroke="#0F6E56" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <text x="574" y="208" font-size="11" fill="#085041">6~10</text>
+  <text x="518" y="194" font-size="11" fill="#5F5E5A">固定臂</text>
+  <text x="600" y="157" font-size="11" fill="#5F5E5A">托臂</text>
+  <text x="588" y="134" font-size="11" fill="#B5473E">竖臂</text>
+  <text x="568" y="242" text-anchor="middle" font-size="11" fill="#8A8880">地面</text>
+  <text x="568" y="272" text-anchor="middle" font-size="11" fill="#5F5E5A">四只装好后模块底面</text>
+  <text x="568" y="290" text-anchor="middle" font-size="11" fill="#5F5E5A">离地必须等高 ≤0.5</text>
+  <text x="568" y="316" text-anchor="middle" font-size="11" fill="#5F5E5A">用同一张卡纸当量规</text>
+  <text x="568" y="334" text-anchor="middle" font-size="11" fill="#5F5E5A">低的那只垫薄垫片修正</text>
+</svg>
+<div class="cap">图 3 · 两种钣金件的展开料、折线与折后姿态（件 D 与件 A 同构，缩小为 40×35 = 托板 40×25 + 折边 10）</div>
+</div>
+
+<h3>加工七步</h3>
+
+<ol>
+  <li><b>画线</b>——用记号笔在铝板上画外形，线要压在料内侧（剪的损耗约 0.5mm）。同一批零件全部一起画，别一件一件做</li>
+  <li><b>拐角先钻孔再剪</b>——内直角处先钻 φ3，然后分别剪两条边，裂口会停在孔上。直接剪内直角，裂口会沿对角线延伸，一掰就断</li>
+  <li><b>划折线</b>——钢尺压住折线，划针或废圆珠笔尖沿尺划一道深痕（不要划穿）。折弯会顺这道痕走，直得多</li>
+  <li><b>钻孔</b>——先用锥子打凹点防跑偏；φ3.2 钻头低速、点一滴油；<b>孔中心距板边 ≥5mm</b>；钻完正反两面都去毛刺</li>
+  <li><b>折弯</b>——台钳夹住折线（折线对齐钳口），木块垫着敲或推。先折到 85°，再轻敲回 90° 并压平；折过头可反向轻敲修正</li>
+  <li><b>试摆再折第二道</b>——件 B 的第二个折必须在车上试摆过方向再折。折反了这块料就废了</li>
+  <li><b>绝缘处理</b>——铝是导体。与底盘、与模块焊点接触的面，贴一层电工胶带或泡棉双面胶</li>
+</ol>
+
+<h3>螺栓与垫片规则</h3>
+
+<table>
+<tr><th style="width:22%">项</th><th style="width:40%">规格</th><th style="width:38%">要点</th></tr>
+<tr><td>螺栓</td><td>M3×8（穿 0.5 铝 + 2~3mm 底盘）</td><td>太长会顶到上层板或轮子</td></tr>
+<tr><td>平垫</td><td>φ7 外径，板<b>两侧各一片</b></td><td>0.5mm 板受力面积太小，必须摊开</td></tr>
+<tr><td>防松</td><td>弹垫 ×1 或尼龙锁紧螺母</td><td>车上的震动会让普通螺母自己退出来</td></tr>
+<tr><td>扭力</td><td>手指拧到"垫片压平、板面不凹"即停</td><td>0.5mm 板不需要大力，过了就永久变形</td></tr>
+<tr><td>折弯余量</td><td>每个 90° 折减 0.9mm</td><td>手工做误差 ±1mm 可接受，按画线折即可</td></tr>
+</table>
+
+<h3>排料</h3>
+
+<p>8 件的展开料总面积约 <b>100cm²</b>（件 A 17.5×2 + 件 B 11.4×4 + 件 D 10×2），一张 A4 铝板（210×297，623cm²）够做 <b>5 套</b>。建议一次多剪几件备用——铝板便宜，重做的成本主要在画线和折弯的手工时间。</p>
+
+<div class="warn">
+<b>四件 B 必须同一批做。</b>四只 TCRT 的竖臂长度差超过 0.5mm，四路的离地高度就不一致，按同一套阈值标定时会出现"两只灵敏两只迟钝"，而这不是电位器能补回来的。做法：四块料并排画线、一起剪、一起折，折的时候用同一块木块当垫块（保证折弯半径一致）。
+</div>
+
+<h2>五、初步安装顺序（七步，别打乱）</h2>
+
+<ol>
+  <li><b>量尺寸填表</b>（见第六节）。尤其“底盘离地”和“四轮坐标”两项——后面的孔位全靠它们</li>
+  <li><b>翻车装 TCRT</b>。车倒过来最好操作，装完再翻回来。先不要把高度锁死，留长圆孔待标定</li>
+  <li><b>底层固定</b>：电池盒（泡棉胶 + 两条扎带交叉）、两块 TB6612（泡棉胶平贴两翼）、ZX-052、开关、SS34 归到车尾</li>
+  <li><b>中层 ESP32</b>：4 根 M3×25 尼龙柱，<b>TF 卡/Camera 端朝车头</b>（天线在这端），尼龙柱高度要保证天线前方 30mm 内没有任何板子</li>
+  <li><b>车头组</b>：先立超声波两根尼龙柱，柱顶锁成品亚克力支架（定高度基准，探头孔朝车头），再装前两路红外角件。红外高度参照超声波支架下沿，两者不打架</li>
+  <li><b>车尾组</b>：后两路红外 + WS2812 托板</li>
+  <li><b>顶层洞洞板 + OLED</b>：洞洞板前缘留 30mm 缺口，先干摆确认不挡天线，再上柱子固定</li>
+</ol>
+
+<div class="warn">
+<b>顺序上的一个硬约束：</b>第 5 步的超声波必须先于顶层洞洞板。<b>超声波柱高是整车最高的基准点</b>，洞洞板的前缘位置要按它反推（洞洞板不能比超声波高，否则挡住车头视线）。顺序反了，会出现“板装好了，超声波没地方立”。
+</div>
+
+<h2>六、标定流程（装完必做，三轮）</h2>
+
+<p>支架做得再准，也只是“接近”；真正的角度必须在<b>装好的车体上</b>、用真实地面调出来。三轮顺序不能换，因为后一轮依赖前一轮的结果。</p>
+
+<table>
+<tr><th style="width:8%">轮次</th><th style="width:20%">对象</th><th style="width:42%">做法</th><th style="width:30%">通过标准</th></tr>
+
+<tr>
+  <td class="c"><b>1</b></td>
+  <td>TCRT 四只<br>高度 + 阈值</td>
+  <td>车放平在桌面。四只同时用同一张白纸从下方 20mm 缓慢靠近，逐个调电位器到指示灯翻转；再用卡尺或垫片统一四只离地高度</td>
+  <td>四只临界高度差 ≤1mm；<br>整车四只都显示“有地面”；<br>单只移出桌沿能翻转，其余三只不动</td>
+</tr>
+
+<tr>
+  <td class="c"><b>2</b></td>
+  <td>前两路红外<br>偏航 + 高度</td>
+  <td>地面用胶带贴出车头正前方 15cm / 25cm 两条横线。拿一张 A4 白纸沿横线从中间向左右平移，看哪只先触发、触发点离中线多远</td>
+  <td>两只触发点对称（偏差 ≤2cm）；<br>两光锥在 20cm 处覆盖车宽；<br>纸贴地不触发（只对空中目标响应）</td>
+</tr>
+
+<tr>
+  <td class="c"><b>3</b></td>
+  <td>超声波<br>俯仰</td>
+  <td>地面立一块 30×30 硬纸板，分别在 20 / 40 / 60cm 处量距，与卷尺读数比对</td>
+  <td>三点误差均 &lt;1cm；<br>误差随距离单调变化 → 有俯仰偏差，按方向加垫片</td>
+</tr>
+</table>
+
+<p><b>锁定纪律：</b>每一轮调完立刻锁死——螺丝拧紧后再补一滴热熔胶在板与板的接缝处。只拧螺丝不点胶，跑一周震动后角度会自己漂，症状是“第一天灵敏、第三天开始撞墙”，且极难查。</p>
+
+<h2>七、待实测（量完告诉我，我把孔位定死）</h2>
+
+<table>
+<tr><th style="width:6%">#</th><th style="width:38%">项目</th><th style="width:34%">怎么量</th><th style="width:22%">数值</th></tr>
+<tr><td class="c">1</td><td><b>底盘底面离地高度</b>（最关键）</td><td>车放桌面，直尺量底板下表面到桌面</td><td><span class="blank">&nbsp;</span> mm</td></tr>
+<tr><td class="c">2</td><td>轮径 / 轴距 / 轮距</td><td>轮子直径；前后轮轴心距；左右轮中心距</td><td><span class="blank">&nbsp;</span> / <span class="blank">&nbsp;</span> / <span class="blank">&nbsp;</span> mm</td></tr>
+<tr><td class="c">3</td><td>底盘长 × 宽、四角安装孔位置</td><td>亚克力板外形尺寸 + 现有孔位到边的距离</td><td><span class="blank">&nbsp;</span> × <span class="blank">&nbsp;</span> mm</td></tr>
+<tr><td class="c">4</td><td>两层板间距、尼龙柱规格</td><td>现有柱子长度、螺纹规格（M3？）</td><td><span class="blank">&nbsp;</span> mm / M<span class="blank">&nbsp;</span></td></tr>
+<tr><td class="c">5</td><td>超声波前缘到前轮轴的水平距离</td><td>决定支架前伸多少才不与轮子干涉</td><td><span class="blank">&nbsp;</span> mm</td></tr>
+<tr><td class="c">6</td><td>TCRT 模块<b>有没有 M3 安装孔</b></td><td>看模块四角有没有 φ3 孔</td><td>□ 有 □ 没有</td></tr>
+<tr><td class="c">7</td><td>红外模块孔距</td><td>两个安装孔的中心距</td><td><span class="blank">&nbsp;</span> mm</td></tr>
+<tr><td class="c">8</td><td>主板排针行列数、天线所在边</td><td>数针脚；确认锯齿铜箔靠哪条边</td><td><span class="blank">&nbsp;</span> × <span class="blank">&nbsp;</span></td></tr>
+</table>
+
+<h2>八、材料与工具（钣金为主，塑料件为辅）</h2>
+
+<table>
+<tr><th style="width:30%">项</th><th style="width:42%">规格</th><th style="width:28%">用途</th></tr>
+<tr><td><b>铝板</b></td><td><b>0.5mm</b> 厚，A4 一张（够做 5 套）</td><td>件 A/B/D 共 8 件</td></tr>
+<tr><td>雪弗板 / PVC 发泡板</td><td><b>2mm</b> 厚，A4 一张</td><td>车头三件（超声波座、前红外 ×2）</td></tr>
+<tr><td>M3 尼龙柱</td><td>M3×12 / 25 / 50，若干</td><td>超声波立柱、OLED 柱、层间支撑</td></tr>
+<tr><td>M3 螺栓</td><td><b>M3×8</b> 20 套（另备 ×10/×12）</td><td>所有固定点</td></tr>
+<tr><td>垫片</td><td><b>φ7 平垫</b> 40 片 + 弹垫 20 片</td><td>0.5mm 铝板必须双面加平垫</td></tr>
+<tr><td>热熔胶枪</td><td>已有即可</td><td>角度锁定、线束固定</td></tr>
+<tr><td>3M 泡棉双面胶</td><td>1~2mm 厚</td><td>模块背面粘贴 + 绝缘 + 减振</td></tr>
+<tr><td>尼龙扎带</td><td>2.5×100mm</td><td>电池固定、模块二次绑扎</td></tr>
+<tr><td><b>铁皮剪</b></td><td>直头航空剪 / 电工剪</td><td>剪 0.5mm 铝板（美工刀划不动铝）</td></tr>
+<tr><td>工具</td><td>划针或废圆珠笔、钢直尺、φ3.2 钻头、<b>圆锉/扁锉</b>、台钳、木块、手机水平仪 App</td><td>划折线、开孔、修边、折弯、校角度</td></tr>
+</table>
+
+<p style="font-size:13.5px;color:#5F5E5A"><b>长圆孔怎么开（铝板）：</b>不能用刀切。先在两端各钻一个 φ3.2 圆孔（孔心距 12mm），再用铁皮剪从一孔剪到另一孔把中间连起来，最后用圆锉把两侧修成圆弧、锉掉毛刺。<b>钻完一定要去毛刺</b>——孔缘的毛刺会把板垫得翘起来，也会割破线皮。雪弗板上则反过来：锥子扎两端 + 美工刀连切，三四刀切透。</p>
+
+<div class="warn">
+<b>一条信号纪律（也是材料纪律）：</b>车头天线所在的那一段（顶层洞洞板前缘往车头方向 30mm 内）<b>只用塑料件</b>——雪弗板、亚克力、尼龙柱都行，<b>不要用铝板</b>。2.4G 信号穿过 2mm 塑料几乎无衰减，但铝板会像镜子一样把它挡住，100m 通信距离可能掉到 20m。
+</div>
+
+<footer>
+本文档配套 <code>PCB_LAYOUT.html V4</code>（落位与走线）、<code>README 6.5</code>（角度约束来源）、<code>TESTPLAN.md</code>（T10/T11 验证项）。<br>
+改版记录：<b>V1</b> 2026-11-18 初版（雪弗板 + 尼龙柱为主）；<b>V2</b> 2026-11-18 增补第四节钣金方案（0.5mm 铝板 + M3），材料改为"车头塑料 + 车尾车底铝板"分区，第三、七、八节相应调整。
+</footer>
+
+</div>
+</body>
+</html>

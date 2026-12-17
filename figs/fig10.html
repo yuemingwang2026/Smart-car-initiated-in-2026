@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#fff}</style>
+</head><body>
+<svg width="1200" height="760" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg">
+<style>text{font-family:"Microsoft YaHei","SimHei",sans-serif}</style>
+<rect width="1200" height="760" fill="#FFFFFF"/>
+<defs>
+  <marker id="m2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#B5473E"/></marker>
+  <marker id="m3" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto-start-reverse"><path d="M0,0 L6,3 L0,6 Z" fill="#B5473E"/></marker>
+  <marker id="mg" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8A8880"/></marker>
+  <marker id="mg2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto-start-reverse"><path d="M0,0 L6,3 L0,6 Z" fill="#8A8880"/></marker>
+</defs>
+<text x="600" y="46" text-anchor="middle" font-size="30" font-weight="bold" fill="#2C2C2A">图 10　二层亚克力板俯视布局（电源 + 驱动层）· 定案 2026-11-23</text>
+<text x="600" y="76" text-anchor="middle" font-size="18" fill="#8A8880">示意比例 · 车头朝上 · 底板（最下层）腾空专做支架安装层，本层不装传感器支架</text>
+
+<!-- 车头箭头 -->
+<line x1="600" y1="150" x2="600" y2="106" stroke="#2C2C2A" stroke-width="3" marker-end="url(#mg)"/>
+<text x="600" y="98" text-anchor="middle" font-size="19" font-weight="bold" fill="#2C2C2A">车头（天线端）</text>
+
+<!-- ============ 二层板外框 ============ -->
+<rect x="300" y="130" width="600" height="440" rx="10" fill="#F0F7EC" stroke="#6E8B5E" stroke-width="2.5"/>
+<text x="316" y="156" font-size="16" fill="#6E8B5E">二层亚克力板（电源 + 驱动层）</text>
+
+<!-- ZX-052 前中 -->
+<rect x="470" y="180" width="260" height="70" rx="4" fill="#E3F0FB" stroke="#3C7EA8" stroke-width="2"/>
+<text x="600" y="210" text-anchor="middle" font-size="20" font-weight="bold" fill="#2C5F91">ZX-052 降压模块</text>
+<text x="600" y="236" text-anchor="middle" font-size="16" fill="#3C7EA8">数显朝车头 · 输出调 5.00V</text>
+
+<!-- TB6612 中部 -->
+<rect x="450" y="290" width="300" height="90" rx="4" fill="#FDF2E3" stroke="#C08A3E" stroke-width="2"/>
+<text x="600" y="322" text-anchor="middle" font-size="20" font-weight="bold" fill="#8A5A1E">TB6612 驱动模块</text>
+<text x="600" y="348" text-anchor="middle" font-size="16" fill="#C08A3E">A 通道 → 左轮 ｜ B 通道 → 右轮</text>
+<text x="600" y="370" text-anchor="middle" font-size="15" fill="#C08A3E">双模块方案时左右并排各一块，控制脚并联</text>
+
+<!-- 电池盒 居中偏后 -->
+<rect x="440" y="410" width="320" height="120" rx="4" fill="#F3E8E8" stroke="#A05A5A" stroke-width="2"/>
+<text x="600" y="445" text-anchor="middle" font-size="20" font-weight="bold" fill="#7A3A3A">电池盒（2×18650）</text>
+<text x="600" y="472" text-anchor="middle" font-size="16" fill="#A05A5A">居中偏后 · 尽量低（配重）</text>
+<text x="600" y="498" text-anchor="middle" font-size="16" fill="#A05A5A">3M 泡棉胶打底 + 扎带交叉绑扎</text>
+<!-- 接头朝车尾 -->
+<rect x="592" y="530" width="16" height="14" fill="#A05A5A"/>
+<text x="640" y="543" font-size="15" fill="#A05A5A">XH 接头朝车尾 ↓</text>
+
+<!-- SS34 + 船型开关 右后缘 -->
+<rect x="790" y="430" width="80" height="46" rx="4" fill="#EDEAF6" stroke="#6A5A9A" stroke-width="2"/>
+<text x="830" y="449" text-anchor="middle" font-size="15" font-weight="bold" fill="#4A3A7A">SS34</text>
+<text x="830" y="468" text-anchor="middle" font-size="13" fill="#6A5A9A">白环朝负载</text>
+<rect x="790" y="496" width="80" height="34" rx="4" fill="#EDEAF6" stroke="#6A5A9A" stroke-width="2"/>
+<text x="830" y="518" text-anchor="middle" font-size="15" font-weight="bold" fill="#4A3A7A">船型开关</text>
+<text x="830" y="560" text-anchor="middle" font-size="15" fill="#4A3A7A">贴右后缘</text>
+
+<!-- ============ 电源链走线 ============ -->
+<!-- 电池 -> 开关 -->
+<path d="M 760 515 L 788 513" stroke="#B5473E" stroke-width="3" fill="none" marker-end="url(#m2)"/>
+<!-- 开关 -> SS34 -->
+<path d="M 830 494 L 830 478" stroke="#B5473E" stroke-width="3" fill="none" marker-end="url(#m2)"/>
+<!-- SS34 -> 分岔 -> TB6612 VM（粗支） -->
+<path d="M 790 445 Q 700 430 690 382" stroke="#B5473E" stroke-width="5" fill="none" marker-end="url(#m2)"/>
+<text x="705" y="392" font-size="15" fill="#B5473E">20AWG 粗线 → VM</text>
+<!-- 分岔 -> ZX-052 IN（细支） -->
+<path d="M 790 440 Q 760 300 732 250" stroke="#B5473E" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#m2)"/>
+<text x="782" y="286" font-size="15" fill="#B5473E">细线 → IN+</text>
+<!-- 分岔节点 -->
+<circle cx="788" cy="442" r="6" fill="#B5473E"/>
+<text x="320" y="556" font-size="15" fill="#B5473E">● 分岔节点：SS34 之后</text>
+<text x="320" y="578" font-size="15" fill="#B5473E">粗支 VM / 细支 ZX-052</text>
+
+<!-- ============ 右侧要点栏 ============ -->
+<line x1="940" y1="130" x2="940" y2="570" stroke="#D3D1C7" stroke-width="1"/>
+<text x="965" y="160" font-size="19" font-weight="bold" fill="#2C2C2A">布局依据</text>
+<text x="965" y="196" font-size="16" fill="#5F5E5A">· ZX-052 贴前中：数显面朝前，</text>
+<text x="965" y="222" font-size="16" fill="#5F5E5A">  装车后低头可见输出电压</text>
+<text x="965" y="258" font-size="16" fill="#5F5E5A">· TB6612 居中：左右电机线</text>
+<text x="965" y="284" font-size="16" fill="#5F5E5A">  等长，AO/BO 不交叉</text>
+<text x="965" y="320" font-size="16" fill="#5F5E5A">· 电池居中偏后：压住车尾</text>
+<text x="965" y="346" font-size="16" fill="#5F5E5A">  做配重，重心下移</text>
+<text x="965" y="382" font-size="16" fill="#5F5E5A">· SS34 + 开关贴右后缘：</text>
+<text x="965" y="408" font-size="16" fill="#5F5E5A">  靠近电池接头，走线最短</text>
+<text x="965" y="500" font-size="16" font-weight="bold" fill="#B5473E">固定方式</text>
+<text x="965" y="528" font-size="16" fill="#5F5E5A">· 全部 3M 泡棉双面胶打底</text>
+<text x="965" y="554" font-size="16" fill="#5F5E5A">· 电池盒另加两条扎带交叉</text>
+<text x="965" y="580" font-size="16" fill="#5F5E5A">· 模块 3M 胶贴芯片面（元件</text>
+<text x="965" y="606" font-size="16" fill="#5F5E5A">  面），焊面/插针面永远朝上</text>
+
+<!-- ============ 底部要点 ============ -->
+<line x1="80" y1="600" x2="1120" y2="600" stroke="#D3D1C7" stroke-width="1"/>
+<text x="80" y="638" font-size="21" font-weight="bold" fill="#2C2C2A">电源链（本层走线顺序）</text>
+<text x="80" y="674" font-size="19" fill="#5F5E5A">电池盒 → XH 接头 → 船型开关 → SS34（防反接）→ 分岔 → ① 20AWG 粗线直飞 TB6612 VM（不经 ZX-052，防拉脏 5V）</text>
+<text x="80" y="706" font-size="19" fill="#5F5E5A">　　→ ② 细线进 ZX-052 IN+，OUT 调 5.00V 后接主板 5V 脚 → 板载 AMS1117 → 3.3V</text>
+<text x="80" y="740" font-size="18" fill="#B5473E">· 电机功率电不走 ZX-052；焊点仅 3 处（开关两端 + 分岔节点），其余全部插拔件；分压电阻在主板侧处理，本层不涉及</text>
+</svg>
+</body></html>

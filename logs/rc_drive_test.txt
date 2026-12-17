@@ -1,0 +1,74 @@
+>> 已发 40，车端进入遥控驾驶模式，开始抓收包日志 60 秒
+★真遥控驾驶(ESP-NOW)：接收 T/S 差速，SW 按下/失联 500ms 自动停车；发 99 停
+RX cnt=2624 bad=0 seq=7929 T=+0 S=+0 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=2644 bad=0 seq=7949 T=+0 S=+0 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=2664 bad=0 seq=7969 T=+0 S=+0 SW=1 age=41ms MAC=58:2A:BD:7D:37:1C
+RX cnt=2684 bad=0 seq=7989 T=+0 S=+0 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=2704 bad=0 seq=8009 T=+0 S=+0 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=2724 bad=0 seq=8029 T=+0 S=+0 SW=1 age=37ms MAC=58:2A:BD:7D:37:1C
+RX cnt=2744 bad=0 seq=8049 T=+0 S=+0 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=2764 bad=0 seq=8069 T=+0 S=+0 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=2784 bad=0 seq=8089 T=-3 S=+0 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=2804 bad=0 seq=8109 T=+0 S=+3 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+[RC] 摇杆离开中位 → 禁止驱动
+RX cnt=2824 bad=0 seq=8129 T=+0 S=+81 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+[RC] 摇杆回中 → 允许驱动
+RX cnt=2844 bad=0 seq=8149 T=+0 S=+0 SW=1 age=41ms MAC=58:2A:BD:7D:37:1C
+[RC] 摇杆离开中位 → 禁止驱动
+RX cnt=2864 bad=0 seq=8169 T=+0 S=+100 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=2884 bad=0 seq=8189 T=+0 S=+100 SW=1 age=41ms MAC=58:2A:BD:7D:37:1C
+[RC] 摇杆回中 → 允许驱动
+RX cnt=2904 bad=0 seq=8209 T=+0 S=+0 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=2924 bad=0 seq=8229 T=+0 S=+0 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=2944 bad=0 seq=8249 T=+0 S=+0 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+[RC] 摇杆离开中位 → 禁止驱动
+RX cnt=2964 bad=0 seq=8269 T=+25 S=-100 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+[RC] 摇杆回中 → 允许驱动
+RX cnt=2984 bad=0 seq=8289 T=+0 S=+0 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3004 bad=0 seq=8309 T=+0 S=+0 SW=1 age=41ms MAC=58:2A:BD:7D:37:1C
+[RC] 摇杆离开中位 → 禁止驱动
+RX cnt=3024 bad=0 seq=8329 T=-100 S=-16 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+[RC] 摇杆回中 → 允许驱动
+RX cnt=3044 bad=0 seq=8349 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+[RC] 摇杆离开中位 → 禁止驱动
+RX cnt=3064 bad=0 seq=8369 T=+100 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3084 bad=0 seq=8389 T=+100 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+[RC] 摇杆回中 → 允许驱动
+RX cnt=3104 bad=0 seq=8409 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3124 bad=0 seq=8429 T=+0 S=+0 SW=0 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3144 bad=0 seq=8449 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3164 bad=0 seq=8469 T=-3 S=+3 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3184 bad=0 seq=8489 T=-3 S=+0 SW=1 age=39ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3204 bad=0 seq=8509 T=-3 S=+3 SW=1 age=40ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3224 bad=0 seq=8529 T=-3 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3244 bad=0 seq=8549 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3264 bad=0 seq=8569 T=+0 S=+0 SW=1 age=41ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3284 bad=0 seq=8589 T=-3 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3304 bad=0 seq=8609 T=-3 S=+3 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3324 bad=0 seq=8629 T=+0 S=+3 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3344 bad=0 seq=8649 T=-3 S=+0 SW=1 age=41ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3364 bad=0 seq=8669 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3384 bad=0 seq=8689 T=-3 S=+3 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3404 bad=0 seq=8709 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3424 bad=0 seq=8729 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3444 bad=0 seq=8749 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3464 bad=0 seq=8769 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3484 bad=0 seq=8789 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3504 bad=0 seq=8809 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3524 bad=0 seq=8829 T=-3 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3544 bad=0 seq=8849 T=-3 S=+0 SW=1 age=42ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3564 bad=0 seq=8869 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3584 bad=0 seq=8889 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3604 bad=0 seq=8909 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3624 bad=0 seq=8929 T=-3 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3644 bad=0 seq=8949 T=+0 S=+0 SW=1 age=41ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3664 bad=0 seq=8969 T=+0 S=+0 SW=1 age=44ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3684 bad=0 seq=8989 T=+0 S=+0 SW=1 age=43ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3704 bad=0 seq=9009 T=+0 S=+0 SW=1 age=44ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3724 bad=0 seq=9029 T=+0 S=+0 SW=1 age=41ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3744 bad=0 seq=9049 T=+0 S=+0 SW=1 age=44ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3764 bad=0 seq=9069 T=-3 S=+0 SW=1 age=44ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3784 bad=0 seq=9089 T=+0 S=+0 SW=1 age=44ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3804 bad=0 seq=9109 T=+0 S=+0 SW=1 age=44ms MAC=58:2A:BD:7D:37:1C
+RX cnt=3824 bad=0 seq=9129 T=-3 S=+0 SW=1 age=44ms MAC=58:2A:BD:7D:37:1C
+>> 结束
